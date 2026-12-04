@@ -1,0 +1,19 @@
+Family G: lattice grid [1..n]^2
+    collinear (4 directions), n=10         |F|=   100 slots=    58 load=2
+    three collinear (3 dirs + O), n=10     |F|=   100 slots=   102 load=2
+    general position (inf_x,inf_y,O,(1,1)), n=10 |F|=   100 slots=   140 load=1
+    collinear (4 directions), n=20         |F|=   400 slots=   118 load=4
+    three collinear (3 dirs + O), n=20     |F|=   400 slots=   334 load=2
+    general position (inf_x,inf_y,O,(1,1)), n=20 |F|=   400 slots=   536 load=1
+    collinear (4 directions), n=40         |F|=  1600 slots=   238 load=8
+    three collinear (3 dirs + O), n=40     |F|=  1600 slots=  1138 load=3
+    general position (inf_x,inf_y,O,(1,1)), n=40 |F|=  1600 slots=  2008 load=2
+Family S: x, y, x-y all p-smooth (<= X); ratios are then smooth too
+    three collinear, P=5, X=2000           |F|=  1462 slots=   352 load=5
+    three collinear, P=7, X=5000           |F|=  8195 slots=   917 load=10
+    three collinear, P=11, X=20000         |F|= 42212 slots=  2422 load=19
+    three collinear, P=13, X=50000         |F|=158628 slots=  5320 load=32
+Family T: x, x-1, y, y-1 all p-smooth (Stormer pairs), for general position
+    general, P=7, |X|=23                   |F|=   506 slots=   806 load=1
+    general, P=13, |X|=68                  |F|=  4556 slots=  6560 load=2
+    general, P=19, |X|=166                 |F|= 27390 slots= 40816 load=2
