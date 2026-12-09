@@ -463,6 +463,11 @@ smooth-number families sit below the 1/3 construction.
 
 ## 12. Next concrete attack
 
+> **Follow-up (2026-12-09).** The same problem over F_q, F_p and F_q(t) is in
+> [FINITE-SHADOWS-OVER-FINITE-FIELDS.md](FINITE-SHADOWS-OVER-FINITE-FIELDS.md).
+> The four-cloud exponent changes with the field (1/2 over F̄_p, at most 17/35
+> over F_q(t)), so the 3 → 4 step is a sum–product effect and not a trace of CH.
+
 1. **Does e_m depend on m for m ≥ 4?** The upper bound is 5/11 for every
    m ≥ 4, from any four of the centres. Get a better upper bound for m = 5 or
    6 in general position by using all the pencils at once, for example with
