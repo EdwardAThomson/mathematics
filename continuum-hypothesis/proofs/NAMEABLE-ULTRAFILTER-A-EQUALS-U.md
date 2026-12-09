@@ -1,0 +1,150 @@
+# Question A′ scout: a nameable ultrafilter with 𝔞 = 𝔲 = ℵ₂?
+
+> **Release note (2026-12-04).** In this note, "refereed", "referee" and "review" mean checks by AI models (a different model, or a separate AI session that did not write the proof). Nothing here has been checked by a human referee. See [the proofs README](README.md).
+
+> Thread "Scout nameable ultrafilters with 𝔞 = 𝔲 = ℵ₂", 2026-12-04.
+> Checklist: `NAMEABLE-ULTRAFILTER-A-EQUALS-U-CHECKLIST.md` (frozen, one
+> pass). Follows `NAMEABLE-ULTRAFILTER-AND-A.md` (PR #148) §4.
+> Tags: **[source]** read in print this pass; **[source, recalled]**;
+> **[paper]** proved here, not refereed; **[sketch]**; **[open]**.
+
+**Question A′.** Is it consistent that there is a lightface `Δ¹₂`
+ultrafilter on `ω` while `𝔞 = 𝔲 = ℵ₂`?
+
+A `Δ¹₂(a)` ultrafilter forces the left half of Cichoń's diagram to be
+`ℵ₁`, in particular `𝔟 = cov(M) = ℵ₁` (PR #70 Thm 1). So the pass first
+asks the definability-free question.
+
+## 1. Without definability: yes, and it is a one-line corollary
+
+**Proposition 1. [paper, from a source theorem]** It is consistent that
+`𝔟 = ℵ₁ < 𝔞 = 𝔯 = 𝔲 = 𝔠 = ℵ₂`. In fact this holds in Brendle's ccc model
+of `𝔟 < 𝔞`.
+
+*Source.* Brendle–Brooke-Taylor, *A variant proof of Con(𝔟 < 𝔞)*
+(arXiv 1404.2858), Theorem 12, a variant of Brendle, *Mob families and mad
+families* (Arch. Math. Logic 37, 1998): over a ground with `𝔠 = λ`
+regular, `2^λ = λ⁺` and an unbounded `<*`-increasing `λ`-sequence (any
+GCH model works), a finite support iteration of length `λ⁺` of ccc posets
+`P(𝒜)` forces `𝔞 = λ⁺` while the ground sequence stays unbounded, so
+`𝔟 ≤ λ`. Each `P(𝒜)` first adds `λ` Cohen reals, then runs a Mathias-type
+forcing `M(𝒢)`. **[source, read 2026-12-04; Brendle 1998 itself not read]**
+
+*Proof.* Take `λ = ℵ₁` over a model of GCH. Then `𝔟 = ℵ₁` and `𝔞 = ℵ₂`.
+The iteration has length `ω₂`, is ccc, and each iterand has size `ℵ₁` at
+its stage, so `𝔠 = ℵ₂`. It is a finite support iteration of length `ω₂`
+adding Cohen reals at cofinally many stages, so any `ℵ₁` meagre sets
+are coded at an initial stage and avoided by a later Cohen real:
+`cov(M) = ℵ₂`. Finally `cov(M) ≤ 𝔯 ≤ 𝔲`: for infinite `x`, the set of
+`y` that do not split `x` (`x ∩ y` finite or `x ∖ y` finite) is meagre, so
+fewer than `cov(M)` sets `x` are all split by one `y` and are not a
+reaping family. Hence `𝔯 = 𝔲 = ℵ₂`. ∎
+
+So the ZFC question under A′ is not out of reach; it is known up to a
+standard inequality. A literature search did not find `𝔲` computed in
+Shelah's original `𝔟 = ℵ₁ < 𝔞 = 𝔰 = ℵ₂` creature model (*On cardinal
+invariants of the continuum*, 1984), nor in Brendle–Raghavan (arXiv
+1508.01068), whose models have `𝔟` large. Not needed, given Prop 1.
+
+## 2. Which models can carry a nameable ultrafilter
+
+**Corollary 2. [paper]** Brendle's model of Prop 1 has no `Δ¹₂(a)`
+ultrafilter for any real `a`. More generally, no finite support
+iteration of nontrivial ccc posets whose length has cofinality `ω₂` has
+one (it adds Cohen reals at limit stages, so `cov(M) ≥ ℵ₂`).
+
+*Proof.* `cov(M) = ℵ₂` there, and a `Δ¹₂(a)` ultrafilter forces
+`cov(M) = ℵ₁` (PR #70 Thm 1; equivalently, a Cohen real over `L[a]`
+kills every `Δ¹₂(a)` ultrafilter). ∎
+
+With Proposition B of PR #148 (no Borel CS iteration has `𝔟 = ℵ₁ < 𝔞`,
+by Moore–Hrušák–Džamonja ◇(𝔟)), this leaves one shape: **a countable
+support iteration with non-Borel iterands**, over `L`.
+
+## 3. The one candidate: interleave Guzmán–Kalajdzievski with Schilhan
+
+**Model M\*. [sketch]** Over `L`, a CS iteration `⟨P_α, Q̇_α : α < ω₂⟩`.
+At even `α`, `Q̇_α` is Schilhan's splitting forcing `SP` (the iterand of
+his `𝔯 = 𝔲 = 𝔦 = ℵ₂` model, JSL 2022 Thm 1.3). At odd `α`, `Q̇_α` is the
+Guzmán–Kalajdzievski MAD-killer `F_σ(𝒜_α) ∗ M(U_gen(𝒜_α))` (arXiv
+2012.02306), for the MAD family `𝒜_α` given by the `<_L`-least-name
+bookkeeping.
+
+*ZFC values of M\*.*
+
+- `𝔞 = ℵ₂ = 𝔠`: bookkeeping, exactly as in Theorem A of PR #148. **[paper]**
+- `𝔯 = 𝔲 = ℵ₂`: every family of `ℵ₁` reals appears at an initial stage
+  and the next `SP` real splits all of it. **[paper]**
+- `𝔟 = ℵ₁`: needs that no dominating real is added. GK state that
+  `M(U_gen(𝒜))` "does not add dominating reals, even when iterated", and
+  that `U_gen(𝒜)` is `B`-Canjar for every ground `𝔟`-family `B`; `SP`
+  adds no dominating real (PR #77). Mixing them needs a CS preservation
+  theorem for "the ground `𝔟`-scale of `L` stays unbounded" (Shelah's
+  almost-`ω^ω`-bounding preservation, or GK's own). Not checked.
+  **[sketch]** If the definable ultrafilter of §4 exists, `𝔟 = ℵ₁`
+  follows from it anyway.
+
+*Can M\* carry a `Δ¹₂` ultrafilter, built step by step as Schilhan does?*
+Concretely, three requirements, in order of difficulty.
+
+**(R1) GK stages are free, if Schilhan's stages are P-points.** If the
+partial ultrafilter `U_α = U ∩ L[G_α]` is a P-point of `L[G_α]`, the GK
+iterand preserves it (GK: their forcings preserve every ground P-point),
+so `U_{α+1}` is just the filter generated by `U_α`, as in Theorem A.
+Schilhan has a `Δ¹₂` P-point variant (KGRC slides 2020, p. 36, "B_α
+compact"; recorded in PR #138). Whether his `𝔲 = ℵ₂` construction keeps
+every intermediate `U_α` a P-point of `L[G_α]` was not checked: §4 of
+arXiv 2009.06445 is unreadable to our fetch tools. **[open, checkable]**
+
+**(R2) Limit stages and names.** Schilhan's Main Lemmas (2009.06445,
+Lemmas 3.4 and 3.14, the readable part) analyse names in CS
+iterations of tree forcings defined in `L`, by continuous reading over
+`L`-coded trees. A GK iterand is not of that kind: its conditions are
+pairs `(s, F)` with `F` an `F_σ` filter compatible with the whole of
+`𝒜_α`, a set of size `ℵ₁` of an intermediate model. Names through a GK
+stage are not covered. **[open: the main gap]**
+
+**(R3) Definability.** Schilhan's `Δ¹₂` definition is checked inside
+countable models, by `Σ¹₂` absoluteness. A countable `N ≺ H_θ` sees only
+`𝒜_α ∩ N`, and whether `F` is compatible with `𝒜_α` is not decided by
+`𝒜_α ∩ N`. So the GK iterand is not "local" in the way the definition
+needs. **[open]** This is the same non-Borelness that makes `𝔞 = ℵ₂`
+possible at all (Prop B of #148), so it cannot simply be removed.
+
+**Verdict.** Question A′ is **not** out of reach: the ZFC model exists
+(Prop 1), but it cannot carry a nameable ultrafilter (Cor 2), and the
+only remaining shape is the mixed CS model M\*. A positive answer reduces
+to one missing lemma:
+
+> **Lemma S′ [open].** Schilhan's Main Lemmas (continuous reading of
+> names, and the extension of the partial ultrafilter at limit stages)
+> hold for CS iterations over `L` whose iterands are `SP` or GK's
+> `F_σ(𝒜) ∗ M(U_gen(𝒜))`, with `𝒜` chosen by the `<_L`-bookkeeping;
+> and the intermediate filters can be kept P-points.
+
+A cheaper first test, before Lemma S′: read §4 of 2009.06445 for (R1).
+If Schilhan's intermediate filters are not P-points, GK's preservation
+theorem does not apply and the candidate needs a different MAD-killer
+(one that preserves the specific filters Schilhan builds).
+
+## 4. Side remark, not pursued
+
+The Theorem A model of #148 (GK over `L`) has `𝔟 = 𝔲 = ℵ₁ < 𝔞 = ℵ₂`
+(`𝔟 = ℵ₁` from the `Δ¹₂` P-point, PR #70). GK list Brendle–Raghavan's
+problem "does `𝔟 = 𝔰 = ω₁` imply `𝔞 = ω₁`?" as open. So `𝔰` in that model
+is presumably `ℵ₂` or unknown; computing it is not part of this pass.
+
+## 5. Sources read this pass
+
+- Brendle–Brooke-Taylor, arXiv 1404.2858: title, abstract, Theorem 12,
+  ground hypotheses, form of the iteration. **[source]**
+- Brendle–Raghavan, arXiv 1508.01068: abstract and main theorem (their
+  models have `add(M)` large, so `𝔟` large). **[source]**
+- Guzmán–Kalajdzievski, arXiv 2012.02306 (HTML) and the author's PDF:
+  intro, §§4–5, §6 up to Claim 62. §6's final theorem is again
+  unreadable (both copies stop at Claim 62). Codex row **J40** asks for
+  it.
+- Not read: Brendle 1998; Shelah 1984; Schilhan 2009.06445 §4 onwards.
+
+**Stop.** One pass, as the steering session asked. No proof of Lemma S′ is
+attempted here.

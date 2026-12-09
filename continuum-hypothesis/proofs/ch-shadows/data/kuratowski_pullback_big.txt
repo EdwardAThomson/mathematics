@@ -1,0 +1,5 @@
+m=4 t=8  |F|=  4096  slots=  2048  load=2  (bound t/m=2.00)
+m=4 t=10  |F|= 10000  slots=  4000  load=3  (bound t/m=2.50)
+m=4 t=12  |F|= 20736  slots=  6912  load=3  (bound t/m=3.00)
+m=5 t=6  |F|=  7776  slots=  6480  load=2  (bound t/m=1.20)
+m=5 t=8  |F|= 32768  slots= 20480  load=2  (bound t/m=1.60)

@@ -24,3 +24,13 @@ what the project adds is mainly the Lean mechanization, plus a few paper
 results described in the README below. Each note labels its
 claims as machine-checked, paper or classical. Start with
 [`large-numbers/README.md`](large-numbers/README.md).
+
+## continuum-hypothesis/
+
+Does the continuum hypothesis have a real answer, or is it meaningless
+because forcing can make it either true or false? A plain-language essay
+and a technical review. Everything you could test about CH is settled
+cheaply: simply describable sets (Borel, analytic) obey it, rules of the same kind
+obey Freiling's anti-CH intuition, and nothing finite depends on it. What is left concerns
+collections that the Power Set and Choice axioms declare without building.
+Start with [`continuum-hypothesis/README.md`](continuum-hypothesis/README.md).
