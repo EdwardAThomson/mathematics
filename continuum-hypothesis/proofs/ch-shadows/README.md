@@ -16,3 +16,13 @@ Example: `python3 shadows_flow.py --centres 'pt:-1,-1;pt:N,-1;pt:-1,N' --N 41 35
 | `kuratowski_pullback.py` | Theorem 5: Φ(X^m) configurations with load ≥ t/m for any m centres (`kuratowski_pullback_big.py` runs the larger sizes) |
 | `four_clouds_search.py` | four clouds, three projective types: lattice, smooth-number and Størmer families |
 | `four_cloud_upper_check.py` | checks the pairing and the relation used in Theorem 6 |
+
+Finite fields (`../FINITE-SHADOWS-OVER-FINITE-FIELDS.md`), in `fq/`. Run them from `fq/`; they need `scipy`.
+
+| file | what it does |
+|---|---|
+| `fq/gf.py`, `fq/flowload.py` | GF(p^k) tables and an exact max-flow load for any slot lists |
+| `fq/fq_planes.py` | exact loads of whole planes AG(2,q), q ≤ 32, m ≤ 6, and of subfield subplanes (`data/fq_planes.txt`) |
+| `fq/fp_rich_milp.py` | exact maxima of 3- and 4-rich points over F_p by MILP (`data/fp_rich_milp.txt`, p = 5, 7) |
+| `fq/fp_integer_construction.py` | the integer N^{3/2} construction reduced mod p, with exact loads |
+| `fq/fqt_construction.py` | the polynomial N^{3/2} construction over F_p(t), with exact loads |

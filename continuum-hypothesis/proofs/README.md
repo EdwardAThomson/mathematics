@@ -91,6 +91,11 @@ counterexample (J21, J22, J23, J33). The rest is paper. Scripts:
 - `FINITE-SHADOWS-OF-CH.md`: finite versions of CH equivalents; the
   bounds turned out to be known (Roche-Newton–Warren). Code in
   `ch-shadows/` (needs `scipy`; see its README).
+- `FINITE-SHADOWS-OVER-FINITE-FIELDS.md` (added 2026-12-09): the same
+  shadows over F_q, F_p and F_q(t). The infinite cloud theorem is the same
+  over every field, but the finite step changes with the field, so the
+  step is arithmetic and not a trace of CH. Paper and scripts; not
+  refereed; one bound rests on a 2026 preprint. Code in `ch-shadows/fq/`.
 - `SECOND-ORDER-RECORDS-ACROSS-UNIVERSES.md`, `JENSEN-NAMING-UPPER-BOUND.md`,
   `JENSEN-NAMING-RESEARCH-NOTES.md`: naming records in different
   universes; Theorems 1–2 AI-refereed (J8), the one-level Jensen bound

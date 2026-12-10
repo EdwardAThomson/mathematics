@@ -1,5 +1,11 @@
 # Dev Log
 
+## 2026-12-09
+
+Added FINITE-SHADOWS-OVER-FINITE-FIELDS.md to `continuum-hypothesis/proofs/`, with scripts in `ch-shadows/fq/`. It reruns the finite shadows of CH (cloud loads) over finite fields and over F_q(t), the fractions of polynomials over F_q. The infinite cloud theorem turns out to be the same over every field: K² is a union of n + 2 clouds exactly when |K| ≤ ℵ_n. The finite version is not: four clouds lose the square root over ℝ, ℂ and F_q(t), and do not over the algebraic closure of F_p or over a finite field at full size. So the one step the finite shadow showed over ℝ comes from how + and × interact in the field, not from the continuum.
+
+**Decisions & notes:** A negative result, recorded as such: finite shadows and the function-field analogy cannot see CH, because CH has no arithmetic content and the power set of F_q[t] is the power set of ℕ. The note has not been refereed, and its bound for F_q(t) depends on an October 2026 preprint.
+
 ## 2026-12-04
 
 New folder `continuum-hypothesis/`: a review of the project's work on CH, asking whether CH has a real answer or is meaningless because forcing can make it either way. DOES-CH-HAVE-AN-ANSWER.md is the technical review, with every claim labelled known, AI-refereed, paper, open or view. WHY-CH-FLOATS.md is a plain-language companion. `proofs/` holds every working note behind the review (about 40 notes on the price list, compression, Freiling's darts, nameable ultrafilters and Cichoń's diagram, numerosity, predicativism, naming records across universes and finite shadows), 27 referee reports and the scripts, lightly cleaned and with their history kept. Findings: forceability alone does not make CH meaningless; on consistency strength and symbol count CH and ¬CH tie, while on definability CH is the only value of the continuum with a cheap certificate and every tested alternative (each finite ℵ_n, and ℵ_{ω+1}) costs the same; restricted to what can be named, CH splits (simply describable sets obey CH, simply describable rules obey Freiling's anti-CH intuition); the open part is about collections that Power Set and Choice declare without building.
