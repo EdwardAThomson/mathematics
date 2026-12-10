@@ -408,9 +408,11 @@ Putting §§2–6 together, in decreasing order of certainty.
    is two incompatible maximality and minimality principles, one favouring
    CH and one `ℵ₂`.
 
-**This project's working view** is that CH, as a claim about arbitrary
-sets, is underdetermined: not nonsense, since every reading gives it a
-value and it has precise consequences, but without a privileged reading.
+**This project's working view** leans to CH, as a claim about arbitrary
+sets, being meaningless as a question with one true answer: the axioms
+are chosen by people, and no reading of them is privileged. What is solid
+is the mathematics around it, since every reading gives CH a value with
+precise consequences.
 The pricing results support this in one specific way. They show that CH
 is special only under a smallness measure, and that the alternatives to
 CH form a flat, featureless family in which no value is special. A

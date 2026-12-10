@@ -6,7 +6,7 @@ about? Two notes, written 2026-12-04.
 
 | what | where |
 |---|---|
-| plain-language essay: why CH floats (power sets, socks and boots, what holds without exotic machinery) | [`WHY-CH-FLOATS.md`](WHY-CH-FLOATS.md) |
+| plain-language essay: why CH floats (power sets, socks and boots, what holds without exotic machinery, what measure says) | [`WHY-CH-FLOATS.md`](WHY-CH-FLOATS.md) |
 | technical review: forcing, the price of each value of the continuum, CH restricted to what can be named, every claim labelled | [`DOES-CH-HAVE-AN-ANSWER.md`](DOES-CH-HAVE-AN-ANSWER.md) |
 | all the working notes and proofs (the price list, compression, Freiling's darts, nameable ultrafilters, numerosity, and more), with referee reports and scripts | [`proofs/`](proofs/) |
 
@@ -18,6 +18,26 @@ Power Set and Choice axioms declare without building. Measured by how
 complicated a statement must be to force each answer, CH is the only
 cheap value of the continuum, and every alternative costs the same; that
 favours CH only under a preference for smallness.
+
+**Other rulers: measure and numerosity.** Cantor's way of comparing sizes
+(pairing off) is not the only one, and CH looks different under the
+others. With *measure* (length), the natural version of CH asks whether
+every set smaller than the continuum has length zero; CH implies it, but
+it also holds in universes where CH fails, and it can fail. Giving every
+set a length refutes CH, at the price of a large cardinal. With
+*numerosity* (part–whole counting, where a proper part is always
+smaller), the literal CH is trivially false: the whole numbers plus one
+extra point sit strictly between the whole numbers and the reals.
+Counted this way, the set behind Freiling's darts has proportion exactly
+½. See §6 of the essay and
+[`proofs/NUMEROSITY-AND-CH.md`](proofs/NUMEROSITY-AND-CH.md),
+[`proofs/TWO-NOTIONS-OF-SIZE-AND-CH.md`](proofs/TWO-NOTIONS-OF-SIZE-AND-CH.md),
+[`proofs/RANDOM-REAL-AND-ULTRAFILTERS.md`](proofs/RANDOM-REAL-AND-ULTRAFILTERS.md).
+
+**The project's view.** The project leans to CH being meaningless as a
+question with one true answer: the axioms are chosen by people. The
+mathematics around the question is solid, and it is what these notes
+study.
 
 **Status.** "Refereed" in this folder always means refereed by AI. No result here has been checked by a human referee. Results
 the project proved itself are labelled *paper* (checked by the author

@@ -1,7 +1,7 @@
 # Why the continuum hypothesis floats
 
 **Plain-language companion to [DOES-CH-HAVE-AN-ANSWER.md](DOES-CH-HAVE-AN-ANSWER.md).
-Written 2026-12-04.** No formulas are needed to follow
+Written 2026-12-04; §6 on measure added 2026-12-10.** No formulas are needed to follow
 it. Where a claim is a theorem it says so; where it is a point of view it
 says that too. The technical version, with sources and status labels, is
 the companion note, especially its §0a and §6a.
@@ -175,9 +175,10 @@ axioms only, no large infinities, no clever constructions.
   Freiling's thought experiment: assign to each real a listable set of
   "forbidden" reals, then throw two random darts. Almost surely neither
   dart lands in the other's forbidden set. For every rule of the Borel or
-  analytic kind, that is a theorem. **[theorem: Fubini; project note
-  the Freiling-darts note]** Freiling's argument against CH only
-  runs into trouble for rules that cannot be built that way.
+  analytic kind, that is a theorem. **[theorem: Fubini;
+  proofs/FREILING-DARTS-AS-NAMING.md]** Freiling's argument against CH only
+  runs into trouble for rules that cannot be built that way (§6 says
+  exactly where).
 - **Nothing finite depends on CH.** No fact about whole numbers, no
   computation and no Busy Beaver value can be changed by assuming CH or by
   denying it. Assuming CH proves nothing new about sets of whole numbers
@@ -197,7 +198,103 @@ cheaply: collections you can build step by step follow CH, rules of the same kin
 follow the anti-CH intuition, and nothing finite cares. What remains is a question
 about collections and choices that nobody can exhibit.
 
-## 6. So does CH have an answer?
+## 6. Measure: a second way to say "small"
+
+So far "small" has meant *countable*: a set you can list. Analysis has a
+second ruler, *length* (measure). A set of reals is **null** if it can be
+covered by intervals whose total length is as small as you like. Every
+countable set is null: cover the first point by an interval of length
+ε/2, the second by one of length ε/4, and so on. The converse fails.
+Cantor's middle-thirds set is null, yet it is as big as all the reals.
+Length is also probability: a dart thrown at random lands in a null set
+with probability 0. Here is what this second ruler says about CH. The
+technical versions are in [`proofs/NUMEROSITY-AND-CH.md`](proofs/NUMEROSITY-AND-CH.md)
+§3.3–3.4 and [`proofs/RANDOM-REAL-AND-ULTRAFILTERS.md`](proofs/RANDOM-REAL-AND-ULTRAFILTERS.md).
+
+**The measure version of CH is a separate question, and it is undecided
+too.** Cantor asked whether every set of reals smaller than the continuum
+is listable. The measure question asks whether every such set is null.
+(Set theorists write it `non(N) = 𝔠`.)
+
+- CH implies it. Under CH, "smaller than the continuum" means countable,
+  and countable sets are null.
+- It does not imply CH. It also holds in universes where CH fails, for
+  example under Martin's axiom, or after adding ℵ₂ Cohen reals to
+  Gödel's *L*.
+- It can fail. Add ℵ₂ *random* reals to *L* (reals built from fair coin
+  flips). The old reals, the ones already in *L*, now number only ℵ₁,
+  fewer than the continuum, and yet they are not null.
+
+So "few points" and "no length" agree when CH holds, and they can come
+apart when it fails. **[theorem, classical; proofs/NUMEROSITY-AND-CH.md
+Prop 9]**
+
+**Length for every set refutes CH, but only at a large-cardinal price.**
+Ordinary length (Lebesgue measure) does not reach every set: Vitali's set
+from §3 has none. Suppose length could be extended to *every* set of
+reals, still adding up correctly over countably many pieces. Then the
+continuum is enormous: at least a weakly inaccessible cardinal, so it is
+not ℵ₁, not ℵ₂, and not any ℵ_n. **[theorem, Banach–Kuratowski 1929,
+Ulam 1930]** That assumption has exactly the strength of a measurable
+cardinal, so ZFC cannot prove it is even consistent. **[theorem, Solovay
+1971]** Solovay's universe in §3 takes the other way out: there every set
+of reals has a length, because Choice fails. **[proofs/NUMEROSITY-AND-CH.md
+Thm 8]**
+
+**Freiling's darts come out at exactly one half.** Under CH, Sierpiński
+built the set that defeats Freiling's argument. Line the reals up in a list
+of length ℵ₁ and take all pairs (*x*, *y*) where *y* comes at or before *x*.
+Fix *x*: only countably many *y* come before it, so that slice has length 0.
+Fix *y*: all but countably many *x* come after it, so that slice has length 1.
+Throw *x* first, and the chance that *y* lands before it is 0. Throw *y*
+first, and the chance is 1.
+
+Now count pairs instead of throwing darts one at a time. Take any *n*
+reals. Exactly n(n+1)/2 of the n² ordered pairs have *y* at or before *x*,
+whatever the order is: about half. Part–whole counting (sizes defined as
+limits of finite counts, called *numerosity*) therefore gives this set
+proportion exactly ½, in every universe and for every way of lining up
+the reals. **[theorem in ZFC, a finite counting identity; project proof,
+checked by its author only; proofs/NUMEROSITY-AND-CH.md Thm 10]** So the
+symmetry step in Freiling's argument is right. What breaks is "throw one
+dart, then the other": swapping the order of the throws is only allowed
+for sets that have an area (Fubini's theorem), and this set has none. The
+same picture appears whenever every set below the continuum is null, CH
+or not. In the random-real universe no set has slices of length 0 one way
+and 1 the other. **[classical; Friedman 1980]**
+
+**One random real destroys every way to choose sides that the old universe can name.** An
+*ultrafilter* on the whole numbers is a rule that calls every set of whole
+numbers "large" or "small": of a set and its complement exactly one is
+large, finite sets are small, and two large sets overlap in a large set.
+It is the ruler behind part–whole counting, and it is a choice of sides
+for infinitely many pairs, like §3's socks. In Gödel's *L* there is one
+with a short definition. Add one random real to *L*: an infinite sequence
+of fair coin flips, chosen to avoid every null set *L* can describe. CH
+still holds in the new universe. But no ultrafilter that can be defined
+from the sets of *L* survives. The reason is a measure argument. Ask the
+rule about the set of positions where the coin showed heads. Changing
+finitely many flips cannot change the verdict, so by the zero–one law the
+verdict "large" has probability 0 or 1. But swapping heads and tails
+turns the set into its complement and swaps the verdict, so the
+probability must be ½. Contradiction. **[theorem: Schilhan (arXiv
+1912.09138, Cor 6.4 and Thm 6.2); the short proof above is the project's,
+AI-refereed once; proofs/RANDOM-REAL-AND-ULTRAFILTERS.md Thms 1–2]**
+
+**What measure adds.** Measure does not settle CH. Its natural weak form
+(every set below the continuum is null) is a separate question that CH
+settles but that also survives without CH. Its strongest form (length for
+every set) refutes CH, but only by assuming a large cardinal. What measure
+does show is where the intuitions against CH come from. Freiling's darts
+and the coin-flip argument both rest on symmetry, and symmetry holds
+exactly: the darts count is ½, and no rule named before the coins are
+flipped can favour heads over tails. The failures come only when a probability has to be computed in a
+particular order, or a side has to be picked from a perfectly balanced
+pair. Both failures are made by Choice: Sierpiński's set needs the reals
+lined up in a single list, and an ultrafilter picks a side from every
+balanced pair at once. That is the same place §3 found Choice at work.
+
+## 7. So does CH have an answer?
 
 Two serious positions, and this piece does not pretend to refute either.
 
@@ -221,12 +318,13 @@ simplest certificate is the true one, which is a preference for
 smallness, not a proof. **[project theorems, reviewed by an AI referee, not
 yet by a human; see companion note §3]**
 
-**The project's view.** CH is not nonsense: in every universe it has a
-value, and its consequences can be studied exactly. But it is not a
-question about numbers people use. It is a question about the contents of
-two axioms that declare infinite collections without building them.
-Leave those declarations vague, and CH has no answer; make them precise,
-and the answer is whatever the precise version says. **[view]**
+**The project's view.** The project leans to CH being meaningless as a
+question with one true answer. It is a question about two axioms that
+declare infinite collections without building them, and axioms are chosen
+by people: which to adopt is the ultimate "axiom of choice". What is
+solid is the mathematics around it. Inside any one universe CH has a
+value, and the testable parts (§5) and the measure and part–whole
+versions (§6) have real answers. **[view]**
 
 ## Sources
 
@@ -242,5 +340,17 @@ lists sources and the status of every result. Additional items cited here:
   scientifically applicable mathematics", *PSA 1992*, vol. 2; "Is the
   Continuum Hypothesis a definite mathematical problem?", EFI project
   paper (2011).
+- S. Banach and C. Kuratowski, "Sur une généralisation du problème de la
+  mesure", *Fund. Math.* 14 (1929); S. Ulam, "Zur Masstheorie in der
+  allgemeinen Mengenlehre", *Fund. Math.* 16 (1930): length on every set
+  forces a very large continuum.
+- R. M. Solovay, "Real-valued measurable cardinals", in *Axiomatic Set
+  Theory*, Proc. Symp. Pure Math. 13, part I (1971).
+- H. Friedman, "A consistent Fubini–Tonelli theorem for nonmeasurable
+  functions", *Illinois J. Math.* 24 (1980).
+- J. Schilhan, "Coanalytic ultrafilter bases", arXiv:1912.09138.
+- T. Bartoszyński and H. Judah, *Set Theory: On the Structure of the Real
+  Line* (1995): the measure version of CH (`non(N)`) in the Cohen and
+  random models.
 - C. Freiling, "Axioms of symmetry: throwing darts at the real number
   line", *JSL* 51 (1986).
