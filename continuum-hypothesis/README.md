@@ -34,6 +34,11 @@ Counted this way, the set behind Freiling's darts has proportion exactly
 [`proofs/TWO-NOTIONS-OF-SIZE-AND-CH.md`](proofs/TWO-NOTIONS-OF-SIZE-AND-CH.md),
 [`proofs/RANDOM-REAL-AND-ULTRAFILTERS.md`](proofs/RANDOM-REAL-AND-ULTRAFILTERS.md).
 
+**The project's view.** The project leans to CH being meaningless as a
+question with one true answer: the axioms are chosen by people. The
+mathematics around the question is solid, and it is what these notes
+study.
+
 **Status.** "Refereed" in this folder always means refereed by AI. No result here has been checked by a human referee. Results
 the project proved itself are labelled *paper* (checked by the author
 only) or *AI-refereed* (checked by an independent AI reviewer). All the working notes
