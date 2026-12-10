@@ -318,18 +318,12 @@ simplest certificate is the true one, which is a preference for
 smallness, not a proof. **[project theorems, reviewed by an AI referee, not
 yet by a human; see companion note §3]**
 
-**The project's view.** The project leans to the second position: CH,
-as a question with one true answer, is meaningless. It is not a question
-about numbers people use. It is a question about the contents of two
-axioms that declare infinite collections without building them, and
-axioms are chosen by people. Which ones to adopt is the ultimate "axiom
-of choice". Pick axioms that make CH true and it is true; pick others and
-it is false; nothing outside the choice says which is right. What keeps
-the question from being empty is the mathematics around it: inside any
-one universe CH has a value, its consequences can be worked out exactly,
-and the testable parts (§5) and the measure and part–whole versions (§6)
-have real answers. Those fundamentals are solid. The bare question "is CH
-true?" is not. **[view]**
+**The project's view.** CH is not nonsense: in every universe it has a
+value, and its consequences can be studied exactly. But it is not a
+question about numbers people use. It is a question about the contents of
+two axioms that declare infinite collections without building them.
+Leave those declarations vague, and CH has no answer; make them precise,
+and the answer is whatever the precise version says. **[view]**
 
 ## Sources
 
