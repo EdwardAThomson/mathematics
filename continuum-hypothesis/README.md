@@ -6,7 +6,7 @@ about? Two notes, written 2026-12-04.
 
 | what | where |
 |---|---|
-| plain-language essay: why CH floats (power sets, socks and boots, what holds without exotic machinery) | [`WHY-CH-FLOATS.md`](WHY-CH-FLOATS.md) |
+| plain-language essay: why CH floats (power sets, socks and boots, what holds without exotic machinery, what measure says) | [`WHY-CH-FLOATS.md`](WHY-CH-FLOATS.md) |
 | technical review: forcing, the price of each value of the continuum, CH restricted to what can be named, every claim labelled | [`DOES-CH-HAVE-AN-ANSWER.md`](DOES-CH-HAVE-AN-ANSWER.md) |
 | all the working notes and proofs (the price list, compression, Freiling's darts, nameable ultrafilters, numerosity, and more), with referee reports and scripts | [`proofs/`](proofs/) |
 
