@@ -409,8 +409,10 @@ Putting §§2–6 together, in decreasing order of certainty.
    CH and one `ℵ₂`.
 
 **This project's working view** is that CH, as a claim about arbitrary
-sets, is underdetermined: not nonsense, since every reading gives it a
-value and it has precise consequences, but without a privileged reading.
+sets, has no fact of the matter: the axioms are chosen by people, and CH
+is true or false according to that choice. The mathematics around it is
+real, since every reading gives CH a value with precise consequences, but
+no reading is privileged.
 The pricing results support this in one specific way. They show that CH
 is special only under a smallness measure, and that the alternatives to
 CH form a flat, featureless family in which no value is special. A

@@ -33,4 +33,7 @@ and a technical review. Everything you could test about CH is settled
 cheaply: simply describable sets (Borel, analytic) obey it, rules of the same kind
 obey Freiling's anti-CH intuition, and nothing finite depends on it. What is left concerns
 collections that the Power Set and Choice axioms declare without building.
+The notes also measure size in two other ways: by measure (length), where
+the natural version of CH is a separate undecided question, and by
+numerosity (part–whole counting), where the literal CH is trivially false.
 Start with [`continuum-hypothesis/README.md`](continuum-hypothesis/README.md).
