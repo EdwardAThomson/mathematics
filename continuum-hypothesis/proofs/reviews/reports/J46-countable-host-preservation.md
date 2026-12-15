@@ -83,7 +83,7 @@ Several inherited inputs are NOT CHECKED here. They are listed in §5.
 
 This verdict says only that 233's proof is not blocked from being uniform. It does not assess PR 235's reduction, and it does not assume 235 is correct.
 
-**Verdict G (subsumption of #226 and #228): YES at the level of statements, if 233 is correct.** #226 claims c = ℵ_{ω·n+m} for n, m ≥ 1, which is α = ω·n+m−1 ≥ ω. #228 claims ℵ_{ω²+1}, which is α = ω². Both have natural presentations that ZFC proves well-ordered. 233 neither uses nor depends on them. It uses no Lemma M bottom and no block induction, and its raised-cofinality idea generalises #228's fixed χ_r = κ_{r−1} to a priority choice. The sentences differ, so any symbol counts or specific sentences in #226/#228 are not subsumed. Neither #226 nor #228 has been refereed. Ed should decide whether to keep them as alternative proofs.
+**Verdict G (subsumption of #226 and #228): YES at the level of statements, if 233 is correct.** #226 claims c = ℵ_{ω·n+m} for n, m ≥ 1, which is α = ω·n+m−1 ≥ ω. #228 claims ℵ_{ω²+1}, which is α = ω². Both have natural presentations that ZFC proves well-ordered. 233 neither uses nor depends on them. It uses no Lemma M bottom and no block induction, and its raised-cofinality idea generalises #228's fixed χ_r = κ_{r−1} to a priority choice. The sentences differ, so any symbol counts or specific sentences in #226/#228 are not subsumed. Neither #226 nor #228 has been refereed. Whether to keep them as alternative proofs is an open choice.
 
 ## 4. Pass 4 — literature and significance (subagent search, web only)
 
