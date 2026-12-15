@@ -30,6 +30,7 @@ where it was found.
 | `ℵ_ω` | impossible | König | classical; in Lean (`../lean/konig-lean/`) |
 | `ℵ_{ω+1}` | `Π²₁` at ZFC strength | `ALEPH-OMEGA-PLUS-ONE-ROUTE.md`, `LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md`, `reviews/ALEPH-OMEGA-SUCCESSOR-BUNDLED-CODING-NOTES.md` | AI-refereed twice (J38 and `reviews/reports/ALEPH-OMEGA-PLUS-ONE-SECOND-REFEREE.md`: 0 failures; fixes from both applied, the second set 2026-12-14); projection lemmas of Lemma M in Lean |
 | `ℵ_{ω+n}`, each finite `n ≥ 2` | `Π²₁` at ZFC strength | `FINITE-SUCCESSORS-AFTER-OMEGA.md` | AI-refereed once (`reviews/reports/PR220-FINITE-SUCCESSORS-REFEREE.md`: 0 failures, 4 wording fixes applied); the inherited inputs await an independent check |
+| `ℵ_{α+1}`, each recursive `α ≥ 2` | `Π²₁` at ZFC strength, one sentence per recursive presentation | `COUNTABLE-HOST-PRESERVATION.md` | candidate; AI-refereed once (`reviews/reports/J46-countable-host-preservation.md`: 0 failures, 8 fixes applied; author's recheck in `reviews/reports/COUNTABLE-HOST-SECOND-PASS.md`); conditional on the inherited inputs; a second independent review is wanted |
 | `ℵ_{ω·2+1}` | `Π²₁` at ZFC strength | `OMEGA-TIMES-TWO-PLUS-ONE.md` | candidate; AI-refereed once (`reviews/reports/PR225-OMEGA-TIMES-TWO-REFEREE.md`: 0 failures, 7 precision fixes applied); conditional on the same inherited inputs |
 
 No earlier `Π²₁` route to `c = ℵ_n` (`n ≥ 2`) was found in the
@@ -39,7 +40,7 @@ the forcing. Reading order: `CH-PRICE-BOTH-SIDES.md` (§§0–4, then §5
 onward), the `ℵ₄` chain in `reviews/J2-*` (stage 0, the coding-quotient
 repairs, cardinal preservation, stage 1, the certificate), the finite-`ℵ_n`
 note, then the `ℵ_{ω+1}` notes, then `FINITE-SUCCESSORS-AFTER-OMEGA.md`
-and `OMEGA-TIMES-TWO-PLUS-ONE.md`. Background: `CH-AND-NAMING.md` (CH in 535
+and `OMEGA-TIMES-TWO-PLUS-ONE.md`, then `COUNTABLE-HOST-PRESERVATION.md`. Background: `CH-AND-NAMING.md` (CH in 535
 symbols), `AXIOMS-THAT-DECIDE-CH.md` (consistency costs, Proposition A).
 Scripts: `ch-naming/` (symbol counts), `lemma-m/`.
 
@@ -54,7 +55,12 @@ says so at the top. What survives is Theorem A of
 "forcing-flat". Whether one exists is Question F, **open**
 (`QUESTION-F-FLATNESS.md`, `QUESTION-F-C-MINIMAL-CODING.md`, both paper).
 The repair chain is in `reviews/J1-*`; the links carrying Theorem A are
-AI-refereed (J24, J26, J28, J29, J31, J35). Status: main theorems paper;
+AI-refereed (J24, J26, J28, J29, J31, J35). The one step of the main
+chain that was only sketched, cone homogeneity of the countable-support
+Sacks iteration (J4 item 5b, `CH-AS-COMPRESSION.md` §7f), now has a full
+paper proof, AI-refereed once with 0 failures (2026-12-15;
+`reviews/reports/J4-5b-second-review.md`,
+`reviews/reports/J4-5b-independent-referee.md`). Status: main theorems paper;
 the reduction AI-refereed; the conjecture open.
 
 ## 3. Freiling's darts as naming

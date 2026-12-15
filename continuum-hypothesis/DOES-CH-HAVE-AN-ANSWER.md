@@ -190,11 +190,14 @@ is a set of reals such that …"; `Π²₁` means "for every set of reals …".
 | `ℵ_{ω+1}` | `Π²₁`, at ZFC strength: the ZFC upper bound plus a stage-0 forcing lemma (Lemma M) | **[AI-refereed twice]**, 0 failures in either review; the fixes from both applied (second review 2026-12-14) |
 | `ℵ_{ω+n}`, each finite `n ≥ 2` | `Π²₁`, at ZFC strength | **[AI-refereed once]**, 0 failures (2026-12-15); the inputs it reuses from the earlier routes still await an independent check |
 | `ℵ_{ω·2+1}` | `Π²₁`, at ZFC strength | **[candidate; AI-refereed once]**, 0 failures (2026-12-15); conditional on the same inherited inputs |
+| `ℵ_{α+1}`, each recursive `α ≥ 2` (one sentence per fixed recursive presentation of `α`) | `Π²₁`, at ZFC strength | **[candidate; AI-refereed once]**, 0 failures, 8 fixes applied (2026-12-15); conditional on the same inherited inputs; would cover every row above from `ℵ₃` on |
 
 **Update, 2026-12-15.** The routes now reach past the first singular
 cardinal: `ℵ_{ω+1}` has had a second, independent AI review, and new
-paper proofs give `Π²₁` routes to `ℵ_{ω+n}` for every finite `n` and a
-candidate route to `ℵ_{ω·2+1}`. All of these are on paper and
+paper proofs give `Π²₁` routes to `ℵ_{ω+n}` for every finite `n`, a
+candidate route to `ℵ_{ω·2+1}`, and a candidate scheme that handles
+`ℵ_{α+1}` for every recursive ordinal `α ≥ 2` at once, by enumerating
+countably many coding hosts. All of these are on paper and
 AI-refereed; none has been checked by a human, and none is in Lean
 (Mathlib has no forcing). What is in Lean is listed in
 [`lean/LEAN-COVERAGE.md`](lean/LEAN-COVERAGE.md); for this table that is
@@ -460,6 +463,7 @@ that belief.
 | `Π²₁` route to `c = ℵ_{ω+1}` | yes | [AI-refereed twice] |
 | `Π²₁` routes to `c = ℵ_{ω+n}`, every finite `n ≥ 2` | yes | [AI-refereed once] |
 | `Π²₁` route to `c = ℵ_{ω·2+1}` | yes | [candidate; AI-refereed once] |
+| `Π²₁` routes to `c = ℵ_{α+1}`, every recursive `α ≥ 2` | yes | [candidate; AI-refereed once] |
 | Lean: 591 theorems on the CH work (König, Sierpiński/Freiling, Gödel's V = L ⇒ CH, CH in 535 symbols, and more), no added axioms | the formalisations are ours; most results are known | [Lean] |
 | Compression law, level 1 = constructible reals | yes | [paper] |
 | Compression conjecture reduced to Question F | yes | reduction [AI-refereed], conjecture [open] |
