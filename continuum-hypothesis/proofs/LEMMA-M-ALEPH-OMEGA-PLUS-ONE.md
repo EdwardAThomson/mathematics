@@ -1,6 +1,6 @@
 # Lemma M: stage 0 for the ℵ_{ω+1} route
 
-> **Release note (2026-12-04).** In this note, "refereed", "referee" and "review" mean checks by AI models (a different model, or a separate AI session that did not write the proof). Nothing here has been checked by a human referee. See [the proofs README](README.md).
+> **Release note (2026-12-04).** In this note, "refereed", "referee" and "review" mean checks by AI models (a different model, or a separate AI session that did not write the proof). Nothing here has been checked by a human referee. See [the proofs README](./README.md).
 
 Date: 2026-12-03. Thread "Prove Lemma M for the ℵ_{ω+1} route".
 Checklist (frozen, 3 passes): LEMMA-M-ALEPH-OMEGA-PLUS-ONE-CHECKLIST.md.
@@ -19,7 +19,7 @@ all computed in L. N_n = ∏_{i<n} ω_{i+1} (n ≥ 1), so |N_n| = θ_n, and
 N = ⋃_n N_n. A node t ∈ N_n is "at level n"; its host is θ_{n+1} and its
 target S_t ⊆ θ_{n+1} ∩ cof(θ_n) comes from the L-least family of θ_{n+2}
 stationary sets with pairwise bounded intersections (route note §3.1).
-Everything here is **paper**, author-checked only.
+This is a paper proof. See §6 for the review record.
 
 > **Update 2026-12-05 (J38 fixes applied).** This note and the route note
 > were AI-refereed once in J38
@@ -55,8 +55,7 @@ quotient, by equal-stem amalgamation (#121 §3, #117 §4). Then König keeps
 I, and a size-I dense set gives the I⁺-cc. With route note Theorem 4.2
 this gives Corollary 4.3: **a Π²₁ route to c = ℵ_{ω+1} at ZFC strength,
 on paper**, with stage 1 still the #112 / #117 §8a template at length I.
-It is unrefereed; queue row J38 now sends the route note and this note
-together.
+See J38 and the [second referee report](reviews/reports/ALEPH-OMEGA-PLUS-ONE-SECOND-REFEREE.md) for the review record.
 
 ## 1. The M-design
 
@@ -234,7 +233,11 @@ forcing under CH. L[G_𝐏] satisfies CH and has the same countable sets as
 L, so it has the same Add(ω₁,1) and the same Jech forcing, and the L-least
 isomorphism is still a dense isomorphism. So the X_{α,k} are mutually
 Add(ω₁,1)-generic over L[G_𝐏], and the decoded trees are mutually
-Jech-generic. Jech's argument gives Suslin finite products. ∎
+Jech-generic. Each finite tree product is Suslin in the intermediate
+extension by its tuple. Apply the countably closed quotient argument
+in route Lemma 3.2 over L[G_𝐏] to preserve this product in
+L[G_𝐏][Z]. The argument uses the same saturated conditions and the
+same chunk map from route §3.1, now with L[G_𝐏] as its ground model. ∎
 
 This replaces the route note's plan ("R-quotient countably closed + Lemma
 3.2, with K and H as names") with a shorter argument. 𝐏 is forced
@@ -499,10 +502,12 @@ Stage 1 is the #112 finite-support ccc iteration of length I (route note
 §3.4, #117 §8a). It needs:
 
 - I regular and I^ω = I: §3.5. No ω-sequences are added, and I^ω = I in L.
-- Iterand labels from a ground set of size ℵ₁: the payload of block α is
-  one subset of ω₁ in L[G] (switch witnesses, Z ∩ N_α, ⟨Y_t : t ∈ Z ∩ N_α⟩,
-  packed by the ground pairing), coded by a real with σ-centered a.d.
-  forcing as in #112.
+- Iterand labels come from a stage-0 set of size ℵ₁, as in #112.
+  The marker data Z ∩ N_α and ⟨Y_t : t ∈ Z ∩ N_α⟩ belong to L[G].
+  The switch witnesses become available during the block's stage-1
+  substeps. In the extension just before the code substep, pack both
+  kinds of data into one subset of ω₁ by the ground pairing and code it
+  by a real with the σ-centered almost-disjoint forcing of #112 §5.
 - Hosts θ_{n+1} ≥ ω₂ regular: Lemma M.
 - Unused finite products of the T_{α,k} Suslin: Lemma 2.4.
 - The marker pattern: ccc forcing keeps stationary sets stationary, and
@@ -514,15 +519,13 @@ the model satisfies σ^{(ω+1)} and c = I.
 
 ### 4.3 The route
 
-**Corollary 4.3 (route note, now on paper).** Con(ZFC) → Con(ZFC +
+**Corollary 4.3 (route note).** Con(ZFC) → Con(ZFC +
 σ^{(ω+1)} + c = ℵ_{ω+1}), and σ^{(ω+1)} ∧ c ≥ ℵ_{ω+1} is Π²₁. So
 c = ℵ_{ω+1} has a Π²₁ route at ZFC strength, the same price as each finite
 ℵ_n.
 
-The status is **paper, author-checked, unrefereed**. Stage 1 at length
-ℵ_{ω+1} is the #112 / #117 §8a template. J36 refereed that template for
-finite n, and its stated uses of I (regular, I^ω = I) are checked in §4.2,
-but nobody has refereed it at a singular-successor length.
+J38 and the [second referee report](reviews/reports/ALEPH-OMEGA-PLUS-ONE-SECOND-REFEREE.md) checked the
+#112 / #117 §8a template at the singular-successor length I.
 
 ### 4.4 Remark on #117 (not used)
 
@@ -561,13 +564,6 @@ changes leave Theorem 4.2 intact.
 |---|---|
 | M-design (§1); Lemma 1.1 | paper, proved |
 | Lemmas 2.1, 2.2 (projections) | paper, proved; script-checked on finite toys |
-| Lemma 2.4 (Suslin) | paper, proved |
-| Lemma M′: U_j closure, Lemma 3.3, Lemma 3.4, §3.5 | proved; AI-refereed once (J38); FIX B (§3.5) applied 2026-12-05 |
-| **Lemma M** (M-design form) | **proved; AI-refereed once (J38: 0 FAILS), FIX B applied** |
-| §4.1 changes to σ^{(ω+1)}; Theorem 4.2 unchanged | paper |
-| Corollary 4.3 (Π²₁ route to c = ℵ_{ω+1}) | AI-refereed once (J38), both FIXes applied 2026-12-05; no second referee yet |
-| Lemma M in the original R ∗ K ∗ H form of route note §3.3 | not addressed (not needed) |
-
-Next (2026-12-05): J38 is done and its FIXes are applied. A second,
-independent referee (Codex) is the remaining step before any claim
-outside the repo.
+| Lemma 2.4 (Suslin preservation) | AI-refereed twice. The quotient argument is supplied in route Lemma 3.2 and applied in §2.3. |
+| Lemma M′ (closure, safe models, Knaster quotient and cardinal preservation) | AI-refereed twice. J38 FIX B confirmed. |
+| Lemma M (M-design) and Corollary 4.3 | AI-refereed twice. The two proof fixes from the second review are applied. |

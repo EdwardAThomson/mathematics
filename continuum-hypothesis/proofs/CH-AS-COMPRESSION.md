@@ -354,7 +354,8 @@ a CH-implying sentence that is true in the Sacks model. `Π¹₄` is open.
    (Lemma 48), and finishes with a fusion (Lemma 49). J1 finds the literal
    Lemma 49 false and the arbitrary-limit representation and uniform fusion
    incomplete. Theorem 50 therefore does not supply `M_λ`. The implication
-   steps in items 1–2 have their own J4 assignment and are not certified by J1.
+   steps in items 1–2 were reviewed separately in J4. For the homogeneity
+   step see §7f and for the current conditional route see [Theorem A](J1-STATUS-AND-CONDITIONAL-THEOREM.md).
 
 **Historical test-model discussion (not a proof of the conjecture):** Cohen and
 random (Cor 9), the Sacks model `W_S` (Schilhan), Jensen products
@@ -933,39 +934,109 @@ additions are marked **[paper]**.
 - The support is moved onto the initial segment `α = otp(C) < ω₁`. Then
   Shoenfield absoluteness lifts the statement to `S^{*ω₁}`, and homogeneity
   of `S^{*ω₁}` moves it to the trivial condition. Homogeneity is asserted
-  in the paper without proof. A sketch is written in just below (J4
+  in the paper without proof. The following argument supplies it (J4
   item 5b).
 - Nothing about the ground model beyond ZFC is used. So Theorem 3.4 and
   Cor 3.5 hold over our `W`. That was already used in Theorem 16.
 
-**Homogeneity of `S^{*ω₁}`** [paper, sketch from the J4 report, item 5b;
-medium confidence]. What Thm 3.4 needs is only this: a sentence `Φ₀` with
-parameters in the ground that is forced by one condition is forced by
-every condition. It follows from *cone homogeneity*: every condition has
-an extension whose cone is isomorphic to a dense subposet of the whole
-forcing.
+**Cone homogeneity (J4 5b, paper proof, 2026-12-15).** For any ordinal
+λ let P_λ be the countable-support iteration of Sacks forcing, using
+all perfect trees in each intermediate extension. For p ∈ P_λ the
+whole order is isomorphic to the cone below p after identifying
+mutually extending conditions. In particular any sentence with check
+parameters forced somewhere is forced by the top.
 
-*Sketch.* Take a condition `(X, C)` with continuous fibres; these are dense
-(Fact 2.6). By recursion along `C` (countable), build the fibre-wise
-canonical homeomorphism `Φ: (2^ω)^C → X`, `Φ(z)_β = h_{Φ(z)↾β}(z_β)`, where
-`h_u` maps `2^ω` onto the fibre of `X` over `u`. `Φ` is continuous in the
-earlier coordinates. Extend it by the identity on coordinates outside
-`C`. Then `Φ` carries closed sets with perfect fibres to closed sets with
-perfect fibres and preserves the order, so it is an isomorphism from the
-dense set of continuous-fibre conditions onto the dense set of
-continuous-fibre conditions below `(X, C)`. Now let `p ⊩ Φ₀` and let `q`
-be any condition. Pick continuous-fibre `p′ ≤ p` and `q′ ≤ q`. Their cones
-are isomorphic to dense subposets of the whole forcing, hence to each
-other's dense subposets; isomorphic cones produce the same generic
-extensions, and `Φ₀` mentions only ground objects. So `q′ ⊩ Φ₀`. Hence
-`Φ₀` is forced densely, hence by `1`.
+*Presentation.* Use the ordinary iteration order, with missing entries
+equal to the full tree 1. At a successor a condition is a prefix r
+and a tree name τ valid under r. Below the same prefix identify names
+forced equal by r. More generally (s, υ) extends (r, τ) exactly when
+s ≤ r and s forces υ ⊆ τ. At limits take the coordinatewise iteration
+test at every earlier stage. Quotienting by mutual extension therefore
+identifies precisely equivalent prefixes with locally equal entries.
+One can use names for subsets of the countable set of finite binary
+strings, given by antichains deciding membership, so all choices of
+representatives can be made from sets. A name needed only below r
+can be made total by mixing it with 1 on a maximal antichain
+completing {r}. Neither operation changes its value below r.
 
-*Caveat (kept from the report).* The closedness of `Φ`'s image at limit
-coordinates of `C` is not written out in full, here or in J4. No citation
-from the iterated-Sacks literature (Baumgartner–Laver; Kanovei's iterated
-perfect sets) has been checked. So Cor 3.5 is used with this argument
-written in, at the J4 reviewer's stated confidence (medium), not as a
-refereed proof of homogeneity.
+*One coordinate.* For a perfect tree T, follow the successive splitting
+choices in T to obtain the canonical homeomorphism h_T from Cantor
+space onto [T]. Send U to the tree H_T(U) of initial segments of
+the image of [U] under h_T. This compact perfect image determines a perfect subtree
+of T. Taking inverse images of branch sets gives the inverse on all
+perfect subtrees of T. Both maps preserve inclusion, H_T(1) = T and
+H_1 is the identity. These definitions work uniformly inside each
+intermediate extension.
+
+*Recursion.* Write p_α = p↾α. Build order isomorphisms j_α from P_α
+onto P_α↓p_α commuting with restriction. Start with the trivial map.
+At stage α translate a name τ by replacing every pair (ρ, s) in it
+with (j_α⁎ρ, j_α(s)), recursively in rank. Here names are over the
+quotient orders, obtained from raw names by sending each condition
+to its class. The target names are over the cone. For a generic G
+on the source the translated value at j_α[G] equals the original
+value at G by rank induction. In particular check parameters are
+fixed in value. A cone generic generates a full generic by upward
+closure, recovered on the cone by intersection. To read a full name
+on the cone, recursively replace each condition s by all common
+extensions of s and p_α, retaining the recursively restricted
+subname at each. This gives the same value since the full generic
+contains p_α and is directed. Cone names also serve as full names
+below p_α. Thus forcing below corresponding prefixes agrees, with
+the reverse translation given by the inverse isomorphism on names.
+
+Let T be p(α) read on that cone. Put
+
+    j_{α+1}(r, τ) = (j_α(r), H_T(j_α⁎τ)),
+
+where the displayed operation on names is evaluated in the extension.
+Concretely, take the nice name {(σ̌, u) : u ≤ j_α(r), u ⊩ σ ∈ H_T(j_α⁎τ)}
+and mix it with 1 off j_α(r). Only its value below j_α(r) is used.
+For an input (s, υ) below p_{α+1}, read υ on the cone, take
+H_T⁻¹(υ) under s, and translate back by j_α⁻¹ on names over the
+prefix j_α⁻¹(s). This is defined because s forces υ ⊆ T. The two
+composites give forced equality under the relevant prefixes.
+For s ≤ r the test for inclusion of two source trees under s
+is equivalent to inclusion of their images under j_α(s), since
+both use the same T there. This proves order preservation and
+reflection, independence of representatives and coherence.
+
+*Limit δ.* For q ∈ P_δ use the compatible classes j_α(q↾α) for
+α < δ. To realise them by one condition, recursively keep the prefix
+already built and append the last name of a representative of
+j_{α+1}(q↾(α+1)). Its own prefix is equivalent to the one built,
+so the name is valid there. At intermediate limits the earlier
+restrictions determine the class by the iteration order. Outside
+supp(q) ∪ supp(p) both trees are 1, so always use the literal
+missing entry there. Thus at every limit the assembled support is
+countable, even for δ of uncountable cofinality. It lies below p_δ
+by restriction. Conversely for u ≤ p_δ the inverse prefix classes
+are coherent by bijectivity and restriction of the forward maps.
+The same assembly works outside supp(u) ∪ supp(p) with inverse
+identity there. These constructions are inverse and preserve order
+because all successor restrictions do. This proves the recursion.
+
+*Application.* If p forces a sentence with ground parameters, the
+top of its cone forces it. Translation along j_λ gives the same
+sentence at the full top. In Schilhan's Theorem 3.4 take λ = ω₁
+and express newness as nonmembership in the check name for the
+ground set of reals. The formula and its ground parameters are fixed.
+No distinguished generic name has to be fixed. This supplies the
+homogeneity step used for Corollary 3.5.
+
+*Link to Schilhan's presentation.* The proof is written for the
+countable-support iteration with names. Schilhan's conditions are
+closed sets with perfect fibres (Def 2.5). Fact 2.6 represents the
+iteration by them. If S^{*ω₁} is the countable-support iteration itself,
+each such condition is a condition of P_{ω₁}, or is equivalent to one,
+and the argument applies directly. If it is instead a separate poset
+that embeds densely into P_{ω₁} by some e, then for a sentence Φ with
+check parameters, x ⊩ Φ holds iff e(x) ⊩ Φ, and e(1) = 1. So the
+conclusion transfers either way. The definition number that fixes
+which case holds should be added when the paper is reread. ∎
+
+[Review and scope](reviews/reports/J4-5b-second-review.md). [Independent AI referee](reviews/reports/J4-5b-independent-referee.md)
+(Claude, 2026-12-15): 0 FAILS. Its two wording FIXes are applied above.
 
 **Flags in the paper** [checked, my reading]:
 

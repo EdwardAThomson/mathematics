@@ -1,0 +1,9 @@
+'LemmaMProjections.IsProjection.dense_preimage' does not depend on any axioms
+'LemmaMProjections.IsProjection.comp' depends on axioms: [propext]
+'LemmaMProjections.Setting.sle_trans' does not depend on any axioms
+'LemmaMProjections.Setting.off_coordinate_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaMProjections.Setting.lemma_1_1_i' does not depend on any axioms
+'LemmaMProjections.Setting.lemma_2_1' depends on axioms: [propext]
+'LemmaMProjections.Setting.lemma_2_2' depends on axioms: [propext, Quot.sound]
+'LemmaMProjections.boolSetting_patchLegal' does not depend on any axioms
+constants audited: 84; with non-standard axioms: 0 #[]

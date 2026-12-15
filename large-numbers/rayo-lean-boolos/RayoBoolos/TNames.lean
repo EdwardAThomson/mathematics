@@ -10,7 +10,7 @@ Recall the paper definition (`BOOLOS-B0-WELLDEFINEDNESS.md` §1):
 
 `Foundation` gives us, ready-made:
   - `ArithmeticSemisentence 1`  — a formula in the language of arithmetic
-    (`ℒₒᵣ = {0, S, +, ×, =, <}`) with exactly one free variable, matching
+    (`ℒₒᵣ = {0, 1, +, ·; =, <}`; Foundation has `1`, not `S`) with exactly one free variable, matching
     `BOOLOS-B0-WELLDEFINEDNESS.md`'s φ exactly (same fixed language, same
     "one free variable" shape).
   - `Semiterm.numeral k`        — the canonical numeral k̄, a closed term.

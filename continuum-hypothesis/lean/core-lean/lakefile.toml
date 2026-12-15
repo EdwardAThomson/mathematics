@@ -1,0 +1,15 @@
+name = "finite-aleph-amalgam"
+defaultTargets = ["FiniteAlephAmalgam", "LemmaMProjections", "RigidChainName"]
+
+# Minimal build file for the single core-Lean check of PR #117 §4.
+# No dependencies (no Mathlib). Added for the build receipt in
+# ../FINITE-ALEPH-AND-ZERMELO-LEAN-RECEIPT.md.
+
+[[lean_lib]]
+name = "FiniteAlephAmalgam"
+
+[[lean_lib]]
+name = "LemmaMProjections"
+
+[[lean_lib]]
+name = "RigidChainName"

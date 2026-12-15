@@ -1,0 +1,6 @@
+'LaverInterleave.inter_finite_of_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverInterleave.union_cofinite_of_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverInterleave.exists_inter_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverInterleave.exists_union_cofinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverInterleave.not_measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LaverInterleave.fullTree' depends on axioms: [propext, Classical.choice, Quot.sound]

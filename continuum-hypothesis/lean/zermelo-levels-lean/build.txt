@@ -1,0 +1,19 @@
+ℹ [969/991] Replayed RayoBoolos.PureSetNumerals
+info: ../rayo-lean-boolos/RayoBoolos/PureSetNumerals.lean:547:0: 'RayoBoolos.PureSet.sat_numF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/PureSetNumerals.lean:548:0: 'RayoBoolos.PureSet.size_numF_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/PureSetNumerals.lean:549:0: 'RayoBoolos.PureSet.sat_numF_Vωω' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [989/991] Replayed RayoBoolos.CHStar
+info: ../rayo-lean-boolos/RayoBoolos/CHStar.lean:746:0: 'RayoBoolos.CHStar.size_CHstar' does not depend on any axioms
+info: ../rayo-lean-boolos/RayoBoolos/CHStar.lean:747:0: 'RayoBoolos.CHStar.size_nameF' does not depend on any axioms
+info: ../rayo-lean-boolos/RayoBoolos/CHStar.lean:748:0: 'RayoBoolos.CHStar.sat_CHstar_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/CHStar.lean:749:0: 'RayoBoolos.CHStar.sat_nameF_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/CHStar.lean:750:0: 'RayoBoolos.CHStar.sat_CHstar_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/CHStar.lean:751:0: 'RayoBoolos.CHStar.sat_CHstar_Vωω' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [990/991] Built RayoBoolos.ZermeloLevels (1.5s)
+info: ../rayo-lean-boolos/RayoBoolos/ZermeloLevels.lean:416:0: 'RayoBoolos.ZermeloLevels.sat_vOmegaF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/ZermeloLevels.lean:417:0: 'RayoBoolos.ZermeloLevels.sat_levF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/ZermeloLevels.lean:418:0: 'RayoBoolos.ZermeloLevels.sat_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/ZermeloLevels.lean:419:0: 'RayoBoolos.ZermeloLevels.names_nameUp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/ZermeloLevels.lean:420:0: 'RayoBoolos.ZermeloLevels.zermelo_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ../rayo-lean-boolos/RayoBoolos/ZermeloLevels.lean:421:0: 'RayoBoolos.ZermeloLevels.zermelo_levels_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (991 jobs).

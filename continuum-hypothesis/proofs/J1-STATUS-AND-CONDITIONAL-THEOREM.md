@@ -125,7 +125,7 @@ statement; Codex J35 item 2).
 | Link | Statement | Where | Status | Inputs |
 |---|---|---|---|---|
 | L1 | **Theorem 16**: Lemma G′ for `W ⊨ σ + H` ⇒ the conjecture (by contradiction, in `W[s̄↾ω₂]`) | `CH-AS-COMPRESSION.md` §7c | **[refereed]** J4 item 6, HOLDS (as an implication) | L2; Baumgartner–Laver (`S_{ω₂}` over a CH model is proper, `ℵ₂`-cc, adds `ℵ₂` reals) **[lit]** |
-| L2 | **Schilhan Cor 3.5**: `W[s̄↾ω₁] ≡_{Σ¹₃} W[s̄↾ω₂]` over any ground | Schilhan arXiv 2506.15308; note §§7c, 7f | **[lit]**; its use **[refereed]** J4 items 5a, 5c HOLD; **J4 item 5b FIX written in as a sketch** (homogeneity of `S^{*ω₁}`, asserted in the source without proof; J4 cone-isomorphism sketch now in note §7f, medium confidence, limit step not written out) | — |
+| L2 | **Schilhan Cor 3.5**: `W[s̄↾ω₁] ≡_{Σ¹₃} W[s̄↾ω₂]` over any ground | Schilhan arXiv 2506.15308; note §§7c, 7f | **[lit]**; its use **[refereed]** J4 items 5a, 5c HOLD; **5b [paper]** §7f gives a direct iteration proof, [review](reviews/reports/J4-5b-second-review.md). [Independent AI referee](reviews/reports/J4-5b-independent-referee.md): 0 FAILS, FIXes applied. | — |
 | L3 | **Corollary of Theorem 41**: Theorem 41's conclusion for every countable `λ`, in `W` only ⇒ Lemma G′ for `W` | §7o; J4 item 4e and "Outside the brief" 2 | **[refereed]** J4 item 4e HOLDS | stage `ω₁` adds no reals **[lit]**; Shoenfield **[lit]** |
 | L4 | **Theorem 41 under the (P_λ) reading**: if the step-3 strongly new `z ∈ [q]` gives a condition `q′ ≤ q` forcing `s̄ ∈ Y`, then `W ≺_{Σ¹₃} W[s̄↾λ]` | §7o; J4 "A weaker antecedent suffices" | **[refereed]** J4 items 4a, 4c, 4d HOLD; item 4b FIX (step-1 wording) is **bypassed** by (P_λ); §7o step 1 was reworded to absolute containment and the bypass noted there (PR #122) | L5–L7 |
 | L5 | **Theorem 41 step 3**: from `H`, build a strongly new `z ∈ [q]` in `W` by `z_β = h_{z↾β}(y_β)`; and conversely, any strongly new `y` over `N ∋ r` gives a strongly new `z ∈ [q]` over `N` with `N[z↾β] = N[y↾β]` | §7o; #100 Prop 3, #103 Thm 2.3 | **[refereed]** J4 item 4c HOLDS (construction over `L[r]`). The "over `N`" form: **[refereed]** by J35 Join 7 (HOLDS: the fibre maps and their inverses are internal to the prefix extensions), and its uses in #100 Prop 3 (J28 item 3: the transfer holds; the Prop is corrected for an unrelated equality) and #103 Thm 2.3 (J29 item 4 HOLDS) | `H` (only for building from scratch) |
@@ -136,9 +136,8 @@ statement; Codex J35 item 2).
 
 All of L1 and L3–L9 are now refereed or cited (Codex J35 item 2). L7 and L8
 (one fusion argument, written twice) and L6 were checked by J24 and J26,
-with their FIXes applied. The one open qualification on the chain is
-**L2**: J4 FIX 5b is written in only as a medium-confidence sketch, with
-the limit step not written out.
+with their FIXes applied. For L2, §7f now supplies a paper proof of
+homogeneity. This new argument awaits independent review.
 
 **Off the chain** (needed by none of L1–L9):
 
@@ -211,13 +210,13 @@ No join is broken. Joins 4 and 8 restrict the scope of the informal
 summaries, not of any stated theorem. Codex J35: Joins 1–5, 7, 8 and 10
 HOLD; Joins 6 and 9 are FIXes, applied above.
 
-## 6. Open FIX items that touch the chain
+## 6. Findings that touch the chain
 
 | Item | Source | Touches | Status |
 |---|---|---|---|
-| **J4 5b**: homogeneity of `S^{*ω₁}` in Schilhan's proof of Thm 3.4 (used by Cor 3.5) | J4 report | L2, hence L1 | **Outstanding at proof-detail level** (Codex J35 item 5). The J4 cone-isomorphism sketch is in §7f of the note (2026-12-01), with its caveat: medium confidence; closedness at limit coordinates not written out; no citation checked. A wording change has been applied; the proof detail has not. |
+| **J4 5b**: homogeneity of `S^{*ω₁}` in Schilhan's proof of Thm 3.4 (used by Cor 3.5) | J4 report | L2, hence L1 | **Proof supplied** (2026-12-15). §7f treats name translation, inverse maps and limit supports. Independent AI referee (Claude, 2026-12-15): 0 FAILS, 2 wording FIXes applied. |
 | J4 4b: Theorem 41 step 1 says "the inclusion is absolute" | J4 report | L4 | **Applied and bypassed.** §7o step 1 is reworded to absolute containment (PR #122), and the (P_λ) bypass is explained there: G_λ outputs a condition forcing `s̄ ∈ Y` directly. |
-| J4 "Outside the brief" 1: update §6★, §7o, §7f and the dependency status | J4 report | documentation | **Partly open.** §7o and §7f are updated (PR #122). §6★ still has the old certification description (item 4 says the J4 implications are uncertified). |
+| J4 "Outside the brief" 1: update §6★, §7o, §7f and the dependency status | J4 report | documentation | **Applied.** §6★ item 4 now distinguishes J4 from J1. |
 | J4 "Outside the brief" 2: Theorem 41 corollary needs `M_λ` (or (P_λ)) only in `W` | J4 report | L3 | Used in that form here (Join 5). In §7o the single-`W` clarification is a paragraph placed **before** the displayed corollary, which itself keeps the older wording "in every universe of `H`". |
 | J28 item 4 / J35 Join 9: normal form | J28, J35 reports | L9 | **Applied** (2026-12-01): #100 Lemma 4 is stated in the coding form, and the size bound is withdrawn. |
 | J1 items 1 (FAILS), 1a–1d, 2, 3 | J1 report | Lemmas 47–49, Theorem 50 | **Off the chain** since #95. They matter only if someone wants `M_λ` itself. |
@@ -283,10 +282,7 @@ which this note lets Codex read in dependency order:
 5. **J31** (#107): Theorem 2.2 and Cor 2.3 at `λ = ω` (C5), Question R\*.
    Corollaries only.
 
-J4's open item 5b should be closed by the owning thread in parallel; it is a
-write-up, not a review job. After J24 and J26, Theorem A's chain is fully
-refereed except for 5b. J28–J31 bear only on §4 and on the shape of a flat
-model.
+The J4 5b write-up is complete. J28–J31 bear only on §4 and on the shape of a flat model.
 
 *Status 2026-12-01:* all six rows (J24, J26, J28, J29, J31, J35) have
 reported, and their findings are applied (PR 127 for J24 and J26; this
@@ -309,11 +305,9 @@ forcing over some `L[x]` is ruled out, and so are several broader kinds
 (locally generic chains, universes with a good base, universes where some
 real fails to be definable from each given real).
 
-**What it rests on.** The whole chain has now had an independent check:
-the J4 review for the top, and Codex J24 and J26 for the fusion argument
-(#90, extended to every length in #95), with their fixes applied. One
-small item in J4 is still open: writing out in full why Schilhan's Sacks
-iteration is homogeneous (it is in only as a sketch).
+**What it rests on.** J4 checked the implications and J24 and J26 checked
+the fusion argument. The replacement homogeneity proof in §7f is at
+paper status pending an independent check.
 
 **What it does not do.** It does not prove the conjecture. The open
 question is whether any universe of the required kind can be forcing-flat.
@@ -326,12 +320,7 @@ length.
 
 ## Follow-ups (not in the frozen checklist)
 
-1. Close J4 item 5b in `CH-AS-COMPRESSION.md` §7f (write in the
-   cone-homogeneity sketch or find a citation), and apply J4 4b and
-   "Outside the brief" 1–2 to §§6★, 7o. Owning-thread write-up.
-   *Partly done 2026-12-01:* 5b sketch written into §7f (no citation
-   found or checked; limit step still not written out); 4b and "Outside
-   the brief" 2 applied in §7o. §6★ item 4 not edited.
+1. *Written up 2026-12-15.* §7f supplies the proof of J4 5b. §7o covers 4b and the single-universe clarification. §6★ records the review. Independent AI check done 2026-12-15 (0 FAILS).
 2. *Done:* J24 and J26 ran (PR 125) and their FIXes are applied (PR 127);
    L6–L8 are retagged [refereed] (Codex J35 item 2).
 3. #107 Theorem 2.2 for `λ > ω` (uniform absorption at limits), so that C5

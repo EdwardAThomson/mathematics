@@ -1,0 +1,7 @@
+audited 1170 public constants in modules under RayoBoolos
+575 constants depend on [Classical.choice, Quot.sound, propext]
+26 constants depend on [Quot.sound]
+130 constants depend on [Quot.sound, propext]
+98 constants depend on [propext]
+341 constants depend on []
+non-standard: 0

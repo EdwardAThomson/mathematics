@@ -1,0 +1,18 @@
+name = "random-real-lean"
+defaultTargets = ["RandomReal"]
+
+# Lean-coverage target 7 (LEAN-COVERAGE-CHECKLIST.md §5): Lemma 0 of
+# RANDOM-REAL-AND-ULTRAFILTERS.md (flip-invariant measurable subsets of Cantor
+# space have fair-coin measure 0 or 1) and the null tests of Proposition 3.
+# Depends on Mathlib only, at the same commit as konig-lean and freiling-lean.
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "RandomReal"

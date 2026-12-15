@@ -1,0 +1,11 @@
+ℹ [2/7] Built FiniteAlephAmalgam (459ms)
+info: FiniteAlephAmalgam.lean:333:0: 'FiniteAlephAmalgam.Code.mergeExtends' depends on axioms: [propext]
+info: FiniteAlephAmalgam.lean:334:0: 'FiniteAlephAmalgam.Layer.mergeOverExactPrefix' depends on axioms: [propext, Quot.sound]
+info: FiniteAlephAmalgam.lean:335:0: 'FiniteAlephAmalgam.exactAmalgamationAppend' depends on axioms: [propext, Quot.sound]
+info: FiniteAlephAmalgam.lean:336:0: 'FiniteAlephAmalgam.antichainTransfers' does not depend on any axioms
+info: FiniteAlephAmalgam.lean:337:0: 'FiniteAlephAmalgam.signatureCompatibilityImpliesAgreement' does not depend on any axioms
+info: FiniteAlephAmalgam.lean:338:0: 'FiniteAlephAmalgam.appendSignatureMatching' depends on axioms: [propext]
+✔ [4/7] Built LemmaMProjections (536ms)
+✔ [6/7] Built RigidChainName (848ms)
+Build completed successfully (7 jobs).
+exit=0

@@ -8,6 +8,7 @@ about? Two notes, written 2026-12-04.
 |---|---|
 | plain-language essay: why CH floats (power sets, socks and boots, what holds without exotic machinery, what measure says) | [`WHY-CH-FLOATS.md`](WHY-CH-FLOATS.md) |
 | technical review: forcing, the price of each value of the continuum, CH restricted to what can be named, every claim labelled | [`DOES-CH-HAVE-AN-ANSWER.md`](DOES-CH-HAVE-AN-ANSWER.md) |
+| the Lean formalisations: about 10,000 lines and 590 theorems, kernel-checked, with build receipts and no added axioms; what is and is not in Lean | [`lean/`](lean/) |
 | all the working notes and proofs (the price list, compression, Freiling's darts, nameable ultrafilters, numerosity, and more), with referee reports and scripts | [`proofs/`](proofs/) |
 
 **The short answer.** Every part of CH that a person could test is
@@ -38,6 +39,18 @@ Counted this way, the set behind Freiling's darts has proportion exactly
 question with one true answer: the axioms are chosen by people. The
 mathematics around the question is solid, and it is what these notes
 study.
+
+**Lean.** The parts of this work that need no forcing are kernel-checked
+in Lean 4 with Mathlib: König's theorem that the continuum is not `ℵ_ω`;
+Sierpiński's equivalence and Freiling's darts (¬CH iff the dart axiom,
+with the two iterated integrals of a Sierpiński set computed); Gödel's
+constructible universe built inside Mathlib, with V = L ⇒ CH; the 535-symbol
+sentence meaning CH; the fair-coin 0–1 law behind the random-real results;
+the finite shadows of CH; and several combinatorial steps of the forcing
+notes. The forcing arguments themselves, including every pricing route,
+are not in Lean, because Mathlib has no forcing. See
+[`lean/README.md`](lean/README.md) and
+[`lean/LEAN-COVERAGE.md`](lean/LEAN-COVERAGE.md).
 
 **Status.** "Refereed" in this folder always means refereed by AI. No result here has been checked by a human referee. Results
 the project proved itself are labelled *paper* (checked by the author

@@ -1,0 +1,27 @@
+name = "freiling-lean"
+defaultTargets = ["FreilingDarts"]
+
+# Lean-coverage target 6 (LEAN-COVERAGE-CHECKLIST.md §5): the ZFC part of
+# Freiling's darts. Sierpiński's equivalence (¬CH iff Freiling's axiom AX) and
+# Proposition 1 (MDA_1) of FREILING-DARTS-AS-NAMING.md. Depends on Mathlib and
+# (since the Σ¹₁ bridge) Foundation, both at rayo-lean-boolos's commits.
+
+[leanOptions]
+autoImplicit = false
+
+# Foundation (pinned to the same commit as rayo-lean-boolos) supplies the syntax and
+# Tarski semantics of second-order arithmetic used by FreilingDarts.SigmaOneOne; it
+# pins Mathlib 905b958, the commit this project used before.
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation"
+rev = "31bb5856c1086e3289c05f2db7356642754e02d3"
+
+# Gödel's L inside Mathlib's ZFSet (sibling project, same Mathlib pin): supplies `V = L`, the
+# canonical well-order of L, and its restriction to the reals, used by FreilingDarts.FromVEqL.
+[[require]]
+name = "constructible-lean"
+path = "../constructible-lean"
+
+[[lean_lib]]
+name = "FreilingDarts"
