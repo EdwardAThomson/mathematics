@@ -1,0 +1,19 @@
+name = "zermelo-levels"
+defaultTargets = ["RayoBoolos"]
+
+[leanOptions]
+autoImplicit = false
+
+# Mathlib-only build of Lean target 10, stage 1. The two `RayoBoolos` modules
+# it needs (`PureSetNumerals`, `CHStar`) import only Mathlib, so they are built
+# here from `../../../large-numbers/rayo-lean-boolos` without the Foundation dependency.
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "RayoBoolos"
+srcDir = "../../../large-numbers/rayo-lean-boolos"
+globs = ["RayoBoolos.PureSetNumerals", "RayoBoolos.CHStar", "RayoBoolos.ZermeloLevels"]

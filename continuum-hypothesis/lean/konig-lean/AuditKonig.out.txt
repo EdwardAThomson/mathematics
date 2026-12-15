@@ -1,0 +1,14 @@
+audited 11 public constants in module KonigContinuum
+11 constants depend on [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.aleph0_lt_cof_continuum: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.aleph_omega_lt_power_aleph0: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.aleph_omega_succ_le_power_aleph0: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.cof_aleph_omega: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.continuum_ne_aleph_of_cof: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.continuum_ne_aleph_omega: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.continuum_ne_of_cof_eq_aleph0: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.konig: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.lt_cof_two_power: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.mk_real_ne_aleph_omega: [Classical.choice, Quot.sound, propext]
+theorem KonigContinuum.two_power_ne_of_cof_le: [Classical.choice, Quot.sound, propext]
+non-standard: 0

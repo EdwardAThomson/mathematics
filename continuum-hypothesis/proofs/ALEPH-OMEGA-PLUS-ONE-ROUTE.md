@@ -1,6 +1,6 @@
 # Towards a Π²₁ route to c = ℵ_{ω+1}
 
-> **Release note (2026-12-04).** In this note, "refereed", "referee" and "review" mean checks by AI models (a different model, or a separate AI session that did not write the proof). Nothing here has been checked by a human referee. See [the proofs README](README.md).
+> **Release note (2026-12-04).** In this note, "refereed", "referee" and "review" mean checks by AI models (a different model, or a separate AI session that did not write the proof). Nothing here has been checked by a human referee. See [the proofs README](./README.md).
 
 Date: 2026-12-03. Thread "Attack the ℵ_{ω+1} continuum route".
 Checklist (frozen, 3 passes): ALEPH-OMEGA-PLUS-ONE-ROUTE-CHECKLIST.md.
@@ -47,13 +47,10 @@ defeated a.d. coding at base μ in #121 §6(d); here they are a resource,
 because μ^ω = I. Lemma 3.2 (proved) shows that any finitely many of these
 trees are mutually generic. §4 writes the sentence σ^{(ω+1)} and proves in
 ZFC that σ^{(ω+1)} ∧ c ≥ ℵ_{ω+1} implies c = ℵ_{ω+1}, and that this
-conjunction is Π²₁ (Theorem 4.2). What is **not** proved is consistency.
-That needs one forcing lemma, Lemma M: the #117 stage-0 argument run with a
-kill host at every finite level, plus the #121 bundle. I see no obstruction
-to Lemma M, but it is a real generalisation of #117 §§3–5 and is not
-written. So the outcome is: **c = ℵ_{ω+1} has a Π²₁ route at ZFC strength,
-conditional on Lemma M.** It stays **open** in the status files until
-Lemma M is written and refereed.
+conjunction is Π²₁ (Theorem 4.2). Consistency follows from the M-design in the [Lemma M note](LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md)
+and the stage-1 iteration. Together these give the Π²₁ route at ZFC
+consistency strength in Corollary 4.3. The [second referee report](reviews/reports/ALEPH-OMEGA-PLUS-ONE-SECOND-REFEREE.md)
+records the additions to the chunk map definition and the Suslin preservation proof.
 
 ## 1. Pass 1: what a marker system must do
 
@@ -182,8 +179,17 @@ bit from a **countable** chunk, and there are μ^ω = I countable chunks.
 - **Nodes.** N_n = ∏_{i<n} ω_{i+1} for n ≥ 1, N = ⋃_{n≥1} N_n, |N| = μ.
   Branches f ∈ ∏_{i<ω} ω_{i+1}. There are μ^ω = I branches (König + GCH).
 - **Chunks.** Write Tail = ∏_{1≤i<ω} ω_{i+1}, and let e : I × ω → Tail be the
-  L-least bijection. Each value e(α,k) is in L_I; e is definable over L_I and
-  is not itself an element of L_I, like #117's full index family. For γ < ω₁
+  following bijection, defined over L_I. Order Tail by the standard
+  stage-respecting canonical constructible well-order. Each branch and
+  its predecessor segment, with the inherited order and its ordinal
+  enumeration, have L-hereditary size at most μ and belong to L_I.
+  All predecessors of a branch appearing at a stage below I lie in a
+  constructible level below I. Thus every proper initial segment has
+  order type below I. Since Tail has size I in L, its order type is I.
+  Define e(α,k) as the branch at rank ω·α+k, a bijective indexing of I
+  by I × ω. The local rank test asks for an ordinal enumeration of all
+  predecessors. The forcing and the certificate use this same definition.
+  For γ < ω₁
   let b^{α,k}_γ = ⟨γ⟩⌢e(α,k), and let the chunk
   B^{α,k}_γ = {b^{α,k}_γ↾n : n ≥ 1} be its set of nodes.
   Chunks with different γ are disjoint, since their first coordinates
@@ -223,9 +229,21 @@ share only a finite prefix. Past the last divergence level, each has an
 infinite private tail. Set every node of the private tail of B^i_γ to u's
 value at (i,γ), or to 0 where u is silent, and set the shared prefix to 0.
 The result q′ ∈ D has π(q′) ≤ u. So the image of the generic is generic
-for the product. Jech forcing ≅ Add(ω₁,1) on a dense set, so finite
-products of the trees are generic for Jech^m, and Jech's argument gives
-that they are Suslin. ∎
+for the product. Jech forcing ≅ Add(ω₁,1) on a dense set, so Jech's
+argument makes the finite tree product Suslin in the intermediate
+extension by the tuple.
+
+Let H be the generic for Add(ω₁,1)^m. In L[H], the quotient consists
+of q ∈ D with π(q) ∈ H. A descending ω-sequence (q_n) in the quotient
+belongs to L, since Add(ω₁,1)^m adds no countable sequences of
+ordinals and D has a ground well-order. Its union q belongs to D:
+each γ in Γ(q) already occurs in some Γ(q_n), where all the relevant
+chunks were covered. Hence π(q) = ⋃_n π(q_n). This is a ground countable
+assignment compatible with the generic bits. For such an assignment a,
+conditions extending a or incompatible with a form a ground dense set,
+so a belongs to H. Thus q lies in the quotient and extends every q_n.
+Countably closed forcing preserves Suslin trees, so the finite product
+remains Suslin in L[Z]. ∎
 
 (Confidence: high for the combinatorics. The step "Add(ω₁,1)^m-generic ⇒
 the decoded trees have Suslin products" is the standard Jech-tree fact that
@@ -237,7 +255,7 @@ chunks. **Z is a subset of μ. No coding step with base μ is used**: the
 countable branches only *read* Z. They never protect or avoid anything.
 This is the difference from #121 §6(d).
 
-### 3.3 Stage 0 and Lemma M (open)
+### 3.3 The original stage-0 plan
 
 > **Update 2026-12-03 (thread "Prove Lemma M for the ℵ_{ω+1} route").**
 > Lemma M is proved on paper, for a reorganised stage 0 (the "M-design"):
@@ -374,23 +392,19 @@ c ≤ ℵ_{ω+1}. ∎
 "node targets" to "chunk-node targets". Note that pinning only needs the
 nodes in N_α, which is why per-block certificates suffice.)
 
-### 4.3 Consistency (conditional)
+### 4.3 Relative consistency
 
-> **Update 2026-12-03.** Lemma M is now proved on paper (M-design form,
-> [LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md](LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md) §§1–4),
-> so Corollary 4.3 holds on paper, modulo the stage 1 template. Unrefereed
-> (queue row J38).
+The [M-design of Lemma M](LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md) supplies
+stage 0. Follow it by the stage-1 iteration. In the final model every
+valid U reads the same L_I data, including the chunk map of §3.1.
+The block payloads decode the true Z ∩ N_α and the kill clubs.
+Boundedness and finiteness of intersections of the decoded sets are
+absolute, and the unkilled targets meet every ambient club. The
+stage-1 certificates therefore pass, and the continuum is I.
 
-If Lemma M holds, then stage 0 + stage 1 over L gives a model of ZFC +
-σ^{(ω+1)} + c = ℵ_{ω+1}. In that model valid U read L_I correctly, the
-block payloads decode the true Z ∩ N_α and kill clubs (under the M-design;
-the original text said "r₀ decodes the true Z") (upward absoluteness of the bounded and
-finite tests at the preserved regular θ_i), the payloads pass, and the
-unkilled targets meet every ambient club. So:
-
-**Corollary 4.3 (conditional on Lemma M).** Con(ZFC) → Con(ZFC +
-σ^{(ω+1)} + c = ℵ_{ω+1}), with σ^{(ω+1)} ∧ c ≥ ℵ_{ω+1} Π²₁. So c = ℵ_{ω+1}
-would have a Π²₁ route at ZFC strength, the same price as every finite ℵ_n.
+**Corollary 4.3.** Con(ZFC) → Con(ZFC + σ^{(ω+1)} + c = ℵ_{ω+1}).
+The conjunction σ^{(ω+1)} ∧ c ≥ ℵ_{ω+1} is Π²₁ and implies
+c = ℵ_{ω+1} over ZFC by Theorem 4.2.
 
 ## 5. Literature (attack 4)
 
@@ -434,12 +448,9 @@ found.
 | Prop 1.1 (positive witnesses are needed) | paper, sketch, high confidence |
 | §1.3 (the premise of §6(c) settled: true for decoder (a), false for (b)) | paper |
 | Prop 2.1 (host capacity μ), Prop 2.2 (no ℵ₁-windows in L) | paper, proved |
-| Lemma 3.2 (chunk lemma, mutual genericity) | paper, proved |
-| σ^{(ω+1)} is Π²₁; Theorem 4.2 (ZFC upper bound) | AI-refereed once (J38); FIX A applied 2026-12-05 |
-| **Lemma M** (stage 0 with kills at every finite host) | proved (M-design form) in LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md; AI-refereed once (J38), FIX B applied 2026-12-05 |
-| Stage 1 at length ℵ_{ω+1} | #112 template; checked line by line for uses of I in J38 (M4b) |
-| Corollary 4.3 (the route) | **AI-refereed once** (J38: 0 FAILS); both FIXes applied 2026-12-05; no second referee yet |
+| Lemma 3.2 (chunk lemma, mutual genericity and Suslin preservation) | AI-refereed twice. The countably closed quotient argument is in §3.2. |
+| σ^{(ω+1)} is Π²₁ and Theorem 4.2 gives the ZFC upper bound | AI-refereed twice. J38 FIX A confirmed and the local chunk map is defined in §3.1. |
+| Lemma M and stage 1 at length ℵ_{ω+1} | AI-refereed twice. See the Lemma M note for the preservation and iteration arguments. |
+| Corollary 4.3 | AI-refereed twice. Both proof fixes from the second review are applied. |
 
-Next step (2026-12-05): Lemma M is written and J38 has refereed both
-notes once, with its two FIXes now applied. What remains is a second,
-independent referee (Codex) before any claim outside the repo.
+See the [second referee report](reviews/reports/ALEPH-OMEGA-PLUS-ONE-SECOND-REFEREE.md) for the review scope and findings.

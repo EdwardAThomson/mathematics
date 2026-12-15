@@ -36,4 +36,9 @@ collections that the Power Set and Choice axioms declare without building.
 The notes also measure size in two other ways: by measure (length), where
 the natural version of CH is a separate undecided question, and by
 numerosity (part–whole counting), where the literal CH is trivially false.
+The parts that need no forcing (König's `c ≠ ℵ_ω`, Sierpiński and Freiling's
+darts, Gödel's V = L ⇒ CH, the fair-coin 0–1 law, CH written in 535 symbols,
+and more) are kernel-checked in Lean 4: about 10,000 lines and 590 theorems,
+with no added axioms; see
+[`continuum-hypothesis/lean/`](continuum-hypothesis/lean/).
 Start with [`continuum-hypothesis/README.md`](continuum-hypothesis/README.md).

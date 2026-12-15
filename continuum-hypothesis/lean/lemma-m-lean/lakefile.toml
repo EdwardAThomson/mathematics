@@ -1,0 +1,21 @@
+name = "lemma-m-lean"
+defaultTargets = ["LemmaMSupports"]
+
+# Discharges the PatchLegal hypothesis of ../core-lean/LemmaMProjections.lean
+# for supports bounded by cardinals above ℵ₀ (LEMMA-M-PROJECTIONS-LEAN.md).
+# Mathlib pinned to the same commit as konig-lean. Never run `lake update`.
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "LemmaMProjections"
+srcDir = "../core-lean"
+
+[[lean_lib]]
+name = "LemmaMSupports"

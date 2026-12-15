@@ -1,0 +1,113 @@
+✔ [1155/1225] Built RayoBoolos.Basic (582ms)
+✔ [1208/1280] Built RayoBoolos.Probe (1.1s)
+ℹ [1279/1340] Built RayoBoolos.PureSetNumerals (3.5s)
+info: RayoBoolos/PureSetNumerals.lean:547:0: 'RayoBoolos.PureSet.sat_numF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/PureSetNumerals.lean:548:0: 'RayoBoolos.PureSet.size_numF_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/PureSetNumerals.lean:549:0: 'RayoBoolos.PureSet.sat_numF_Vωω' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1282/1340] Built RayoBoolos.ZermeloNumerals (3.7s)
+info: RayoBoolos/ZermeloNumerals.lean:698:0: 'RayoBoolos.PureSet.sat_natF' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNumerals.lean:699:0: 'RayoBoolos.PureSet.sat_numB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNumerals.lean:700:0: 'RayoBoolos.PureSet.size_numB_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNumerals.lean:701:0: 'RayoBoolos.PureSet.sat_absNum_Vωω' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNumerals.lean:702:0: 'RayoBoolos.PureSet.size_absNum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNumerals.lean:703:0: 'RayoBoolos.PureSet.BF.finite_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [1283/1340] Built RayoBoolos.ZermeloArith (2.4s)
+ℹ [1316/1340] Built RayoBoolos.Sanity (703ms)
+info: RayoBoolos/Sanity.lean:13:0: 'LO.FirstOrder.Arithmetic.incomplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/Sanity.lean:14:0: 'LO.FirstOrder.Arithmetic.exists_true_but_unprovable_sentence' depends on axioms: [propext,
+ℹ [1321/1340] Built RayoBoolos.TNames (773ms)
+info: RayoBoolos/TNames.lean:108:0: 'RayoBoolos.namesSentence' depends on axioms: [propext]
+info: RayoBoolos/TNames.lean:109:0: 'RayoBoolos.TNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/TNames.lean:110:0: 'RayoBoolos.tNames_iff_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1322/1340] Built RayoBoolos.Domination (1.3s)
+info: RayoBoolos/Domination.lean:183:0: 'RayoBoolos.subst_existsUnique_eq' depends on axioms: [propext, Quot.sound]
+info: RayoBoolos/Domination.lean:184:0: 'RayoBoolos.provablyTotal_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1323/1340] Built RayoBoolos.BoolosBig (2.5s)
+info: RayoBoolos/BoolosBig.lean:701:0: 'RayoBoolos.BoolosBig_PA_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:702:0: 'RayoBoolos.namedValues_le_BoolosBig_PA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:703:0: 'RayoBoolos.tSize_numeral_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:704:0: 'RayoBoolos.fSize_rew_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:705:0: 'RayoBoolos.fSize_graphAt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:706:0: 'RayoBoolos.graphSq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:707:0: 'RayoBoolos.ProvablyTotal.sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BoolosBig.lean:708:0: 'RayoBoolos.BoolosBig_PA_dominates' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1324/1340] Built RayoBoolos.Minimization (2.7s)
+info: RayoBoolos/Minimization.lean:503:0: 'RayoBoolos.minGraph_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/Minimization.lean:504:0: 'RayoBoolos.BoolosBig_PA_dominates_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/Minimization.lean:505:0: 'RayoBoolos.BoolosBig_PA_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1325/1340] Built RayoBoolos.Binary (1.3s)
+info: RayoBoolos/Binary.lean:157:0: 'RayoBoolos.logName_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/Binary.lean:158:0: 'RayoBoolos.BoolosBig_PA_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1326/1340] Built RayoBoolos.AnyTheory (1.1s)
+info: RayoBoolos/AnyTheory.lean:224:0: 'RayoBoolos.NamesIn.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AnyTheory.lean:225:0: 'RayoBoolos.BoolosBigIn_PA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AnyTheory.lean:226:0: 'RayoBoolos.BoolosBigIn_mono_theory' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AnyTheory.lean:227:0: 'RayoBoolos.BoolosBigIn_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AnyTheory.lean:228:0: 'RayoBoolos.BoolosBigIn_dominates_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AnyTheory.lean:229:0: 'RayoBoolos.BoolosBigIn_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1327/1340] Built RayoBoolos.BusyBeaver (1.4s)
+info: RayoBoolos/BusyBeaver.lean:210:0: 'RayoBoolos.BoolosBigIn_partrec_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BusyBeaver.lean:211:0: 'RayoBoolos.BB_le_BoolosBigIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/BusyBeaver.lean:212:0: 'RayoBoolos.BBtime_le_BoolosBigIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1328/1340] Built RayoBoolos.Decided (1.3s)
+info: RayoBoolos/Decided.lean:74:0: 'RayoBoolos.namesIn_decides_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/Decided.lean:75:0: 'RayoBoolos.DecidesIn.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1329/1340] Built RayoBoolos.OmegaHalting (1.4s)
+info: RayoBoolos/OmegaHalting.lean:216:0: 'RayoBoolos.namesIn_haltName_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/OmegaHalting.lean:217:0: 'RayoBoolos.halting_iff_named' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/OmegaHalting.lean:218:0: 'RayoBoolos.named_not_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1330/1340] Built RayoBoolos.UpperBound (2.5s)
+info: RayoBoolos/UpperBound.lean:186:0: 'RayoBoolos.exists_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/UpperBound.lean:187:0: 'RayoBoolos.BoolosBigIn_le_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/UpperBound.lean:188:0: 'RayoBoolos.BoolosBig_PA_le_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1331/1340] Built RayoBoolos.TruthNaming (1.8s)
+info: RayoBoolos/TruthNaming.lean:336:0: 'RayoBoolos.TruthBig_pi_le_sigma_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/TruthNaming.lean:337:0: 'RayoBoolos.BB_le_TruthBig_sigma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/TruthNaming.lean:338:0: 'RayoBoolos.TruthBig_sigma1_le_BB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/TruthNaming.lean:339:0: 'RayoBoolos.BB_lt_TruthBig_sigma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/TruthNaming.lean:340:0: 'RayoBoolos.sigma2_record_gt_sigma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1332/1340] Built RayoBoolos.NoExactValue (2.6s)
+info: RayoBoolos/NoExactValue.lean:198:0: 'RayoBoolos.bigLe_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/NoExactValue.lean:199:0: 'RayoBoolos.bigGe_true_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/NoExactValue.lean:200:0: 'RayoBoolos.provable_bigGe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/NoExactValue.lean:201:0: 'RayoBoolos.not_provable_bigLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/NoExactValue.lean:202:0: 'RayoBoolos.not_provable_bigEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1333/1340] Built RayoBoolos.AbstractNaming (2.9s)
+info: RayoBoolos/AbstractNaming.lean:849:0: 'RayoBoolos.Abstract.Runs.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AbstractNaming.lean:850:0: 'RayoBoolos.Abstract.sat_runForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AbstractNaming.lean:851:0: 'RayoBoolos.Abstract.abstract_naming_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AbstractNaming.lean:852:0: 'RayoBoolos.Abstract.sigmaClosure_naming' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1334/1340] Built RayoBoolos.AbstractNamingLinear (1.5s)
+info: RayoBoolos/AbstractNamingLinear.lean:306:0: 'RayoBoolos.Abstract.linear_naming_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/AbstractNamingLinear.lean:307:0: 'RayoBoolos.Abstract.AdmissibleClass.toNamingClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1335/1340] Built RayoBoolos.ZermeloNaming (1.4s)
+info: RayoBoolos/ZermeloNaming.lean:434:0: 'RayoBoolos.PureSet.zermelo_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNaming.lean:435:0: 'RayoBoolos.PureSet.zermelo_slope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloNaming.lean:436:0: 'RayoBoolos.PureSet.absolute_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1336/1340] Built RayoBoolos.CompactCode (7.8s)
+info: RayoBoolos/CompactCode.lean:444:0: 'RayoBoolos.compactDecode_compactCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/CompactCode.lean:445:0: 'RayoBoolos.primrec_compactDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/CompactCode.lean:446:0: 'RayoBoolos.log2_compactCode_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/CompactCode.lean:447:0: 'RayoBoolos.exists_compact_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/CompactCode.lean:448:0: 'RayoBoolos.BoolosBigIn_le_any_nlogn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/CompactCode.lean:449:0: 'RayoBoolos.BoolosBigIn_le_any_nlogn'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/CompactCode.lean:450:0: 'RayoBoolos.BoolosBig_PA_le_any_nlogn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1337/1340] Built RayoBoolos.TruthCompact (874ms)
+info: RayoBoolos/TruthCompact.lean:38:0: 'RayoBoolos.TruthBig_sigma1_compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1338/1340] Built RayoBoolos.HardWire (1.8s)
+info: RayoBoolos/HardWire.lean:328:0: 'RayoBoolos.primrec_binDecode' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:329:0: 'RayoBoolos.binDecode_binTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:330:0: 'RayoBoolos.exists_hardwire' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:331:0: 'RayoBoolos.BoolosBigIn_le_BB_nlogn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:332:0: 'RayoBoolos.BoolosBigIn_le_BB_nlogn'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:333:0: 'RayoBoolos.busy_beaver_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:334:0: 'RayoBoolos.BoolosBig_PA_le_BB_nlogn' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/HardWire.lean:335:0: 'RayoBoolos.TruthBig_sigma1_le_BB_nlogn' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1339/1340] Built RayoBoolos.ZermeloRelNumerals (4.2s)
+info: RayoBoolos/ZermeloRelNumerals.lean:404:0: 'RayoBoolos.PureSet.sat_numR' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloRelNumerals.lean:405:0: 'RayoBoolos.PureSet.size_numR_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RayoBoolos/ZermeloRelNumerals.lean:406:0: 'RayoBoolos.PureSet.zermelo_slope_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Build completed successfully (1340 jobs).
+EXIT 0
+Wed Dec  9 23:09:30 UTC 2026

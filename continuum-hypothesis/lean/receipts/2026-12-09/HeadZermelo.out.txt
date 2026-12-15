@@ -1,0 +1,50 @@
+RayoBoolos.PureSet.zermelo_slope : ∀ (n : ℕ),
+  ∃ C c,
+    ∀ (ℓ m : ℕ),
+      (RayoBoolos.PureSet.ZLevel (n + 1)).BBΓ ℓ ≤ (RayoBoolos.PureSet.ZLevel (n + 1)).NΓ (343 * ℓ + C) ∧
+        (RayoBoolos.PureSet.ZLevel (n + 1)).NΓ m ≤ (RayoBoolos.PureSet.ZLevel (n + 1)).BBΓ (2 * m + c)
+'RayoBoolos.PureSet.zermelo_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.zermelo_slope_one : ∃ C c,
+  ∀ (ℓ m : ℕ),
+    (RayoBoolos.PureSet.ZLevel 0).BBΓ ℓ ≤ (RayoBoolos.PureSet.ZLevel 0).NΓ (367 * ℓ + C) ∧
+      (RayoBoolos.PureSet.ZLevel 0).NΓ m ≤ (RayoBoolos.PureSet.ZLevel 0).BBΓ (2 * m + c)
+'RayoBoolos.PureSet.zermelo_slope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.zermelo_slope_41 : ∀ (n : ℕ),
+  ∃ C c,
+    ∀ (ℓ m : ℕ),
+      (RayoBoolos.PureSet.ZLevelR n).BBΓ ℓ ≤ (RayoBoolos.PureSet.ZLevelR n).NΓ (41 * ℓ + C) ∧
+        (RayoBoolos.PureSet.ZLevelR n).NΓ m ≤ (RayoBoolos.PureSet.ZLevelR n).BBΓ (2 * m + c)
+'RayoBoolos.PureSet.zermelo_slope_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.absolute_name : ∀ (n : ℕ) {φ : (RayoBoolos.PureSet.ZLevel n).Form} {m : ℕ},
+  (RayoBoolos.PureSet.ZLevel n).Names φ m →
+    ∀ (a : ZFSet.{0}),
+      RayoBoolos.PureSet.Vωω a →
+        ∀ (v : ℕ → ℕ),
+          RayoBoolos.PureSet.BF.Sat RayoBoolos.PureSet.Vωω
+              ((RayoBoolos.PureSet.natF 0).and (RayoBoolos.PureSet.formOf n φ))
+              (RayoBoolos.PureSet.BF.zcons a fun i => RayoBoolos.PureSet.vn (v i)) ↔
+            a = RayoBoolos.PureSet.vn m
+'RayoBoolos.PureSet.absolute_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.size_numF_le : ∀ (n j : ℕ), (RayoBoolos.PureSet.numF n j).size ≤ 343 * n.log2 + 34
+'RayoBoolos.PureSet.size_numF_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.sat_numF_Vωω : ∀ (n j : ℕ) (s : ℕ → ZFSet.{u_1}) (k : ℕ),
+  s j = RayoBoolos.PureSet.vn k →
+    (RayoBoolos.PureSet.SF.Sat (fun a => a ∈ ZFSet.vonNeumann (Ordinal.omega0 + Ordinal.omega0))
+        (RayoBoolos.PureSet.numF n j) s ↔
+      k = n)
+'RayoBoolos.PureSet.sat_numF_Vωω' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.sat_absNum_Vωω : ∀ (n j : ℕ) (s : ℕ → ZFSet.{u_1}),
+  s j ∈ ZFSet.vonNeumann (Ordinal.omega0 + Ordinal.omega0) →
+    (RayoBoolos.PureSet.BF.Sat (fun a => a ∈ ZFSet.vonNeumann (Ordinal.omega0 + Ordinal.omega0))
+        (RayoBoolos.PureSet.absNum n j) s ↔
+      s j = RayoBoolos.PureSet.vn n)
+'RayoBoolos.PureSet.sat_absNum_Vωω' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.size_absNum_le : ∀ (n j : ℕ), (RayoBoolos.PureSet.absNum n j).size ≤ 343 * n.log2 + 371 + j
+'RayoBoolos.PureSet.size_absNum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RayoBoolos.PureSet.sat_numR : ∀ {U : ZFSet.{u_1} → Prop},
+  RayoBoolos.PureSet.Good U →
+    ∀ (n j : ℕ) (s : ℕ → ZFSet.{u_1}) (k : ℕ),
+      s j = RayoBoolos.PureSet.vn k → (RayoBoolos.PureSet.BF.Sat U (RayoBoolos.PureSet.numR n j) s ↔ k = n)
+'RayoBoolos.PureSet.sat_numR' depends on axioms: [propext, Classical.choice, Quot.sound]
+RayoBoolos.PureSet.size_numR_le : ∀ (n j : ℕ), (RayoBoolos.PureSet.numR n j).size ≤ 41 * n.log2 + 882 + j
+'RayoBoolos.PureSet.size_numR_le' depends on axioms: [propext, Classical.choice, Quot.sound]

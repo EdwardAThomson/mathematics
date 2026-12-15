@@ -4,7 +4,9 @@ Everything behind [`../DOES-CH-HAVE-AN-ANSWER.md`](../DOES-CH-HAVE-AN-ANSWER.md)
 released so the claims can be checked. These are research notes, not
 papers. They keep their pass-by-pass history, including dead ends and
 steps that were later withdrawn; each note's header says what is
-current. As of 2026-12-04.
+current. As of 2026-12-04; the pricing rows past `ℵ_ω` updated
+2026-12-15. The Lean formalisations are in [`../lean/`](../lean/), with
+a coverage list in [`../lean/LEAN-COVERAGE.md`](../lean/LEAN-COVERAGE.md).
 
 **All refereeing here was done by AI.** Every "referee report", "independent review" and "refereed" in these notes means a check by an AI model, not by a human mathematician. Each note carries a one-line reminder.
 
@@ -25,8 +27,10 @@ where it was found.
 | `ℵ₂`, `ℵ₃` | `Π²₁` at ZFC strength | same, Thms 24, 25 | AI-refereed (J5, repaired, re-reviewed in `reviews/PR74-INDEPENDENT-REVIEW.md`) |
 | `ℵ₄` | `Π²₁` at ZFC strength | same, Thm 28; `reviews/J2-*` | AI-refereed once |
 | every finite `ℵ_n` | `Π²₁` at ZFC strength | `reviews/FINITE-ALEPH-QUOTIENT-INDUCTION-NOTES.md` | AI-refereed once (J36); one step Lean (`reviews/FINITE-ALEPH-LEAN-CHECK.md`) |
-| `ℵ_ω` | impossible | König | classical |
-| `ℵ_{ω+1}` | `Π²₁` at ZFC strength | `ALEPH-OMEGA-PLUS-ONE-ROUTE.md`, `LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md`, `reviews/ALEPH-OMEGA-SUCCESSOR-BUNDLED-CODING-NOTES.md` | AI-refereed once (J38: 0 failures; its two one-clause fixes applied 2026-12-05) |
+| `ℵ_ω` | impossible | König | classical; in Lean (`../lean/konig-lean/`) |
+| `ℵ_{ω+1}` | `Π²₁` at ZFC strength | `ALEPH-OMEGA-PLUS-ONE-ROUTE.md`, `LEMMA-M-ALEPH-OMEGA-PLUS-ONE.md`, `reviews/ALEPH-OMEGA-SUCCESSOR-BUNDLED-CODING-NOTES.md` | AI-refereed twice (J38 and `reviews/reports/ALEPH-OMEGA-PLUS-ONE-SECOND-REFEREE.md`: 0 failures; fixes from both applied, the second set 2026-12-14); projection lemmas of Lemma M in Lean |
+| `ℵ_{ω+n}`, each finite `n ≥ 2` | `Π²₁` at ZFC strength | `FINITE-SUCCESSORS-AFTER-OMEGA.md` | AI-refereed once (`reviews/reports/PR220-FINITE-SUCCESSORS-REFEREE.md`: 0 failures, 4 wording fixes applied); the inherited inputs await an independent check |
+| `ℵ_{ω·2+1}` | `Π²₁` at ZFC strength | `OMEGA-TIMES-TWO-PLUS-ONE.md` | candidate; AI-refereed once (`reviews/reports/PR225-OMEGA-TIMES-TWO-REFEREE.md`: 0 failures, 7 precision fixes applied); conditional on the same inherited inputs |
 
 No earlier `Π²₁` route to `c = ℵ_n` (`n ≥ 2`) was found in the
 literature; the forcing builds on published work (Fischer–Friedman–
@@ -34,7 +38,8 @@ Zdomskyy; Hoffelner, arXiv 2506.12393), so the claim is the pricing, not
 the forcing. Reading order: `CH-PRICE-BOTH-SIDES.md` (§§0–4, then §5
 onward), the `ℵ₄` chain in `reviews/J2-*` (stage 0, the coding-quotient
 repairs, cardinal preservation, stage 1, the certificate), the finite-`ℵ_n`
-note, then the `ℵ_{ω+1}` notes. Background: `CH-AND-NAMING.md` (CH in 535
+note, then the `ℵ_{ω+1}` notes, then `FINITE-SUCCESSORS-AFTER-OMEGA.md`
+and `OMEGA-TIMES-TWO-PLUS-ONE.md`. Background: `CH-AND-NAMING.md` (CH in 535
 symbols), `AXIOMS-THAT-DECIDE-CH.md` (consistency costs, Proposition A).
 Scripts: `ch-naming/` (symbol counts), `lemma-m/`.
 

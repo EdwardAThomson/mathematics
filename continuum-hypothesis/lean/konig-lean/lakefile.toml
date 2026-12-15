@@ -1,0 +1,17 @@
+name = "konig-lean"
+defaultTargets = ["KonigContinuum"]
+
+# Lean-coverage target 3 (LEAN-COVERAGE-CHECKLIST.md): König's theorem gives
+# cf(𝔠) > ω, so the continuum is not ℵ_ω. Depends on Mathlib only, pinned to
+# the same commit that rayo-lean-boolos gets through Foundation.
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[lean_lib]]
+name = "KonigContinuum"

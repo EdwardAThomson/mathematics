@@ -186,8 +186,19 @@ is a set of reals such that …"; `Π²₁` means "for every set of reals …".
 | `ℵ₃` | `Π²₁`, at ZFC strength | **[AI-refereed]**, same as `ℵ₂`; cited lemmas of Fischer–Friedman–Zdomskyy checked against the source |
 | `ℵ₄` | `Π²₁`, at ZFC strength | **[AI-refereed once]**, 0 failures |
 | every finite `ℵ_n`, `n ≥ 5` | `Π²₁`, at ZFC strength | **[AI-refereed once]**, 0 failures; one order-theoretic step **[Lean]** |
-| `ℵ_ω` | impossible | **[known]** (König) |
-| `ℵ_{ω+1}` | `Π²₁`, at ZFC strength: the ZFC upper bound plus a stage-0 forcing lemma (Lemma M) | **[AI-refereed once]**, 0 failures; its two one-clause fixes applied 2026-12-05 |
+| `ℵ_ω` | impossible | **[known]** (König); **[Lean]** |
+| `ℵ_{ω+1}` | `Π²₁`, at ZFC strength: the ZFC upper bound plus a stage-0 forcing lemma (Lemma M) | **[AI-refereed twice]**, 0 failures in either review; the fixes from both applied (second review 2026-12-14) |
+| `ℵ_{ω+n}`, each finite `n ≥ 2` | `Π²₁`, at ZFC strength | **[AI-refereed once]**, 0 failures (2026-12-15); the inputs it reuses from the earlier routes still await an independent check |
+| `ℵ_{ω·2+1}` | `Π²₁`, at ZFC strength | **[candidate; AI-refereed once]**, 0 failures (2026-12-15); conditional on the same inherited inputs |
+
+**Update, 2026-12-15.** The routes now reach past the first singular
+cardinal: `ℵ_{ω+1}` has had a second, independent AI review, and new
+paper proofs give `Π²₁` routes to `ℵ_{ω+n}` for every finite `n` and a
+candidate route to `ℵ_{ω·2+1}`. All of these are on paper and
+AI-refereed; none has been checked by a human, and none is in Lean
+(Mathlib has no forcing). What is in Lean is listed in
+[`lean/LEAN-COVERAGE.md`](lean/LEAN-COVERAGE.md); for this table that is
+König's `c ≠ ℵ_ω` and one order-theoretic step of the finite-`ℵ_n` route.
 
 A literature search found no earlier `Π²₁` route to `c = ℵ_n` for
 `n ≥ 2`. Definable well-orders of the reals with a large continuum are
@@ -427,10 +438,11 @@ that belief.
 - A proof of the compression conjecture (Question F in
   the compression note) would show that the only second-order way to
   get CH is "some real constructs all reals". **[open]**
-- A second, independent check of the `ℵ_{ω+1}` route (AI-refereed once so
-  far) would firm up the flat price list past the first singular
-  cardinal. Whether it extends to every value of uncountable cofinality is
-  **[open]**.
+- An independent check of the inputs that the `ℵ_{ω+n}` and `ℵ_{ω·2+1}`
+  routes reuse from the earlier routes would firm up the flat price list
+  past the first singular cardinal (the `ℵ_{ω+1}` route itself has now
+  had two AI reviews). Whether it extends to every value of uncountable
+  cofinality is **[open]**.
 
 ## 8. What is this project's and what is not
 
@@ -445,7 +457,10 @@ that belief.
 | Definability prices: CH `Π¹₃` / `Σ²₁`, ¬CH `Π²₁` | the packaging is ours; the ingredients are known | [paper] |
 | `Π²₁` routes to `c = ℵ₂, ℵ₃` at ZFC strength | yes (`ℵ₂`: coding by killing constructible stationary sets; `ℵ₃`: the Fischer–Friedman–Zdomskyy model reused) | [AI-refereed] |
 | `Π²₁` routes to `c = ℵ_n`, every finite `n ≥ 4` | yes | [AI-refereed once] |
-| `Π²₁` route to `c = ℵ_{ω+1}` | yes | [AI-refereed once] |
+| `Π²₁` route to `c = ℵ_{ω+1}` | yes | [AI-refereed twice] |
+| `Π²₁` routes to `c = ℵ_{ω+n}`, every finite `n ≥ 2` | yes | [AI-refereed once] |
+| `Π²₁` route to `c = ℵ_{ω·2+1}` | yes | [candidate; AI-refereed once] |
+| Lean: 591 theorems on the CH work (König, Sierpiński/Freiling, Gödel's V = L ⇒ CH, CH in 535 symbols, and more), no added axioms | the formalisations are ours; most results are known | [Lean] |
 | Compression law, level 1 = constructible reals | yes | [paper] |
 | Compression conjecture reduced to Question F | yes | reduction [AI-refereed], conjecture [open] |
 | Freiling darts for nameable functions | yes | [paper]; Thm 29 [AI-refereed] |

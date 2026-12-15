@@ -1,0 +1,6 @@
+'LemmaMSupports.supp_patch_subset' depends on axioms: [propext]
+'LemmaMSupports.patchLegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaMSupports.topLegal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaMSupports.lemma_2_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaMSupports.lemma_2_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LemmaMSupports.aleph1_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
