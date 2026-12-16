@@ -2,6 +2,8 @@
 
 Pair every natural number with its double. The evens match the whole set perfectly. Count the evens in longer and longer initial segments and their share approaches one half. Delete the number 2 and that share stays put. Which of these observations should a theory of size preserve?
 
+For a related question, see [the continuum hypothesis](../continuum-hypothesis/README.md). What happens to the idea of an intermediate size when we change the comparison rule?
+
 ## Reading guide
 
 1. [Why infinite size needs more than one comparison](WHY-INFINITE-SIZE.md) starts with two finite counts that round to the same answer.
