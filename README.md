@@ -42,3 +42,9 @@ and more) are kernel-checked in Lean 4: about 10,000 lines and 590 theorems,
 with no added axioms; see
 [`continuum-hypothesis/lean/`](continuum-hypothesis/lean/).
 Start with [`continuum-hypothesis/README.md`](continuum-hypothesis/README.md).
+
+## infinite-size/
+
+Pairing, frequency and exact counting give different answers about the evens.
+Which comparisons survive even after the probability of every set is fixed?
+Start with [The Axioms of Infinite Size](infinite-size/README.md).
