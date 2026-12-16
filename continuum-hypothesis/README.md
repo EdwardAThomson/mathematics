@@ -11,6 +11,8 @@ about? Two notes, written 2026-12-04.
 | the Lean formalisations: about 10,000 lines and 590 theorems, kernel-checked, with build receipts and no added axioms; what is and is not in Lean | [`lean/`](lean/) |
 | all the working notes and proofs (the price list, compression, Freiling's darts, nameable ultrafilters, numerosity, and more), with referee reports and scripts | [`proofs/`](proofs/) |
 
+[Part II](PART-II.md) explains what the price list can tell us about the continuum and where the finite argument stops.
+
 **The short answer.** Every part of CH that a person could test is
 settled cheaply: sets of reals you can build step by step (Borel and analytic sets) obey
 CH, rules of the same kind obey the anti-CH intuition (Freiling's darts),
@@ -29,8 +31,11 @@ set a length refutes CH, at the price of a large cardinal. With
 *numerosity* (part–whole counting, where a proper part is always
 smaller), the literal CH is trivially false: the whole numbers plus one
 extra point sit strictly between the whole numbers and the reals.
-Counted this way, the set behind Freiling's darts has proportion exactly
-½. See §6 of the essay and
+For a comparison of these counting rules, see [The Axioms of Infinite Size](../infinite-size/README.md).
+
+The weak triangle has proportion (standard part) ½. Including the diagonal
+gives N(N+1)/2 pairs out of N², so the exact ratio is ½ + 1/(2N).
+For infinite N the extra term is infinitesimal. See §6 of the essay and
 [`proofs/NUMEROSITY-AND-CH.md`](proofs/NUMEROSITY-AND-CH.md),
 [`proofs/TWO-NOTIONS-OF-SIZE-AND-CH.md`](proofs/TWO-NOTIONS-OF-SIZE-AND-CH.md),
 [`proofs/RANDOM-REAL-AND-ULTRAFILTERS.md`](proofs/RANDOM-REAL-AND-ULTRAFILTERS.md).
