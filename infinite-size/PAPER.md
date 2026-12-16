@@ -13,7 +13,7 @@ $$
 
 The last equality is a requirement for every A. Call such a count a lift of p. The brackets identify counts agreeing on a large family. Comparisons are decided on large families in the same way. Fineness makes N infinite and gives every singleton count one. Standard part takes a bounded ratio to the real number infinitely close to it.
 
-Existence is known. See [Benci, Bottazzi and Di Nasso, Theorem 3.1](https://arxiv.org/abs/1212.6201) and [Forti, Theorem 2.1](https://arxiv.org/abs/2212.05527). We include the sampling argument because its flexibility controls comparison. Priority for the classification and the integer test below is unresolved. See the [literature notes](LITERATURE.md).
+For existence with the prescribed probability, see the finite-sample construction in [Benci, Bottazzi and Di Nasso, Theorem 3.1](https://arxiv.org/abs/1212.6201). For the correspondence between finitely approximable numerosities and fine ultrafilters, see [Forti, Theorem 2.1](https://arxiv.org/abs/2212.05527). We include the sampling argument because its flexibility controls comparison. Priority for the classification and the integer test below is unresolved. See the [literature notes](LITERATURE.md).
 
 ## 2. Unanimous comparisons
 
