@@ -6,7 +6,7 @@ transcripts, not in the bakeoff itself:
 
 - **49 bytes -> Buchholz ordinal function**
 - **52 bytes -> Bashicu Matrix System (BMS)**
-- **233 bytes -> Loader's number**
+- **233 bytes -> exceeds Loader's number**
 
 This note pins each figure to its exact transcript line, then cross-checks it
 against the "Pole Position" data already recorded in
@@ -88,27 +88,12 @@ Kale with the BMS-to-BLC port. Confirmed and consistent.
 
 ---
 
-## Figure 3 - "233 bytes -> Loader"
+## Figure 3 — exceeding Loader's number in 233 bytes
 
-**Verdict: CONFIRMED (transcript-faithful) and a tight numerical match.**
-
-**Transcript source (verbatim), video 2:**
-> "how much space does loaders number take in BLC well John Trump ... was able
-> to optimize it and create a number that exceeds loaders number in 233 bytes
-> which unfortunately doesn't fit into a text message but it does fit nicely
-> into a tweet"
-
-So: **233 bytes**, a number exceeding Loader's number, attributed to John
-Tromp. Restated correctly.
-
-**Cross-check vs Pole Position (Tromp milestone table):** Tromp prices
-**Loader's number** at **1850 bits = 231.25 bytes**, which rounds to ~232-233
-bytes. The video's 233 bytes matches Tromp's current leaderboard figure to
-within rounding (ratio 1.01x). The Tromp attribution matches. This is the one
-figure of the three that coincides with the actual Pole Position record, not
-just a conservative CodeParade construction.
-
----
+**Cross-check.** [CodeParade](https://www.youtube.com/watch?v=kQLcoSuMKHg&t=543s)
+describes 233 bytes, over the 140-byte limit. [Tromp](https://tromp.github.io/blog/2026/01/28/largest-number-revised)
+lists 1,850 bits. That requires 232 whole bytes with padding. The size
+comparison alone cannot identify the two programs.
 
 ## Summary table
 
@@ -116,26 +101,7 @@ just a conservative CodeParade construction.
 |---|---|---|---|
 | 49 bytes -> Buchholz | yes, "49 bytes at most" (v1) | 100 bits = 12.5 B for same class | CONFIRM (transcript-faithful; ~3.9x the leaderboard optimum, not the record) |
 | 52 bytes -> BMS | yes, "under 52 bytes" (v2) | 331 bits = 41.4 B | CONFIRM (consistent, conservative) |
-| 233 bytes -> Loader | yes, "233 bytes" (v2) | 1850 bits = 231.25 B | CONFIRM (tight match to the record) |
+| 233 bytes -> exceeds Loader | yes, "233 bytes" (v2) | 1850 bits = 231.25 B | Different figures, identity unverified |
 
-**Bottom line:** none of the three figures is *wrong* as a restatement of the
-transcripts, so no BN-function.md figure requires correction. Two of them
-(49B Buchholz, 52B BMS) are CodeParade's own text-message constructions that
-are looser than the current Pole Position record for the same growth class;
-only the 233B Loader figure is also the leaderboard record.
-
----
-
-## Flag (no silent edit applied)
-
-BN-function.md line ~148 reads: *"real gains appear already at 15-49 bytes of
-BLC."* The numeral **49** there is the 49-*byte* Buchholz figure (Figure 1),
-but video 1 uses **49 bits** for Graham's number and explicitly warns "bits
-not bites." Recommended clarification (flagged, **not** applied, because the
-figure is not wrong and this is an OPEN run):
-
-> change "15-49 bytes of BLC" to "~6-49 bytes of BLC (Graham's number in ~49
-> *bits* = ~6 bytes, up to the ~49-*byte* Buchholz term)" — or drop the upper
-> bound to avoid the bit/byte numeral collision.
-
-Left for a human / a later item to accept or reject.
+**Units matter.** The first video also mentions 49 *bits* for a
+Graham-related example. The Buchholz figure above is in *bytes*.

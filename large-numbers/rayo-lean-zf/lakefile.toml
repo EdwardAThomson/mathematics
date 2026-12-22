@@ -1,0 +1,19 @@
+name = "rayo-lean-zf"
+defaultTargets = ["RayoZF"]
+
+# The K0–K6 naming formulas of `../rayo-lean`, re-proved over Mathlib's
+# extensional `ZFSet`: in `V_ω` and in all of `ZFSet`. Kept separate so
+# `rayo-lean` stays Mathlib-free.
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "905b95818eb32af7874a58b427f50c1711a5e96c"
+
+[[require]]
+name = "rayo-lean"
+path = "../rayo-lean"
+
+[[lean_lib]]
+name = "RayoZF"
+globs = ["RayoZF.Sat"]

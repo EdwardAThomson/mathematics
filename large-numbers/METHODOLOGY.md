@@ -1,5 +1,10 @@
 # Methodology: how kappa(R) is measured
 
+**Reading the results.** This is the original measurement plan. For
+each family it describes what a full interpreter would have to include.
+The [results table](KAPPA-TABLE.md) distinguishes actual interpreters
+from estimates and programs reaching specific milestones.
+
 This note fixes the operational convention Phase 2 uses to put an actual
 number (in bits) on kappa(R) for each reference system R in
 `BN-function.md` Section 7. `BN-function.md` (condition A5) defines kappa(R)
@@ -152,13 +157,11 @@ Two sub-cases share one counting rule (kappa = the checker, not any proof):
   variable and pins down exactly one value).
 - **Does not count:** the particular formula (that is n, the symbol budget
   Rayo's function ranges over).
-- **Feasibility caveat:** a full BLC satisfaction-relation evaluator for
-  first-order set theory is a large undertaking, and Rayo's function is
-  defined through a metalinguistic second-order satisfaction predicate.
-  Phase 2 may therefore report this row as an explicit estimate with stated
-  assumptions, or as "infeasible to pin exactly, lower-bounded by the FOL
-  parser + satisfaction skeleton," per the repo rule against reporting a
-  guess as a settled value. It is not left as a bare placeholder.
+- **Feasibility caveat.** One can describe the grammar and state the
+  satisfaction clauses in a metatheory. There is no ordinary BLC program
+  that decides arbitrary first-order truth in the intended universe of
+  sets. A parser, a proof checker and an assumed truth predicate have
+  different roles. We left this interpreter price unmeasured.
 
 ### 2.6 Don't double-count a formula just because you renamed its variables (cross-cutting)
 
@@ -342,7 +345,6 @@ once: intrinsic for the de-Bruijn-encoded families (BLC, type-theory ports),
 explicit for the named-variable logic families (Rayo, Boolos-PA), and vacuous
 for TMs and BMS.
 
-Every kappa(R) produced under this convention is a BLC-bit upper bound,
-defined up to the additive translation constant of C1, conditional on the
-definitional choices C1-C8 above. Phase 2 fills in the numbers; Phase 4 reads
-the resulting kappa-versus-growth pairs subject to exactly these caveats.
+An exhibited interpreter gives an upper bound under the stated
+conventions. The Phase 2 comparison also includes estimates and
+milestones for which no such interpreter bound has been established.

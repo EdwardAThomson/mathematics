@@ -102,18 +102,15 @@ the theory used is consistent) a well-defined denotation.
 
 ## 5. Bit-normalized budget
 
-Raw symbol count depends on $|\Sigma|$: a system with a 2-symbol alphabet
-and one with a 50-symbol alphabet are not directly comparable measured in
-symbols. Define the bit-normalized length
-$$
-|e|_{\text{bits}} = |e| \cdot \log_2 |\Sigma|
-$$
-and $BN_{\text{bits}}(R, n) = BN(R, n / \log_2|\Sigma|)$ when comparing
-across systems with different alphabets (this is exactly why BLC, which
-uses an optimized 0/1 encoding rather than ASCII source text, compresses so
-much better per byte than the Python or Haskell programs in the first
-video — most of the gain is a smaller alphabet-normalized constant, not a
-difference in what is expressible in principle).
+For a finite alphabet of size $A>1$, an idealised length for a string of
+$m$ symbols is $m\log_2 A$ bits. A fixed-width code per symbol uses
+$m\lceil\log_2 A\rceil$ bits. If $A=16$, either convention gives four
+bits per token. This assumes a shared codebook. If variable names are
+drawn from an unbounded supply, their indices need an encoding too.
+
+This normalization compares payloads. A complete one-off transmission
+must also specify any decoder the recipient lacks and how to separate it
+from the payload. See the [rulebook comparison](KAPPA-TABLE.md).
 
 ## 6. Basic properties
 

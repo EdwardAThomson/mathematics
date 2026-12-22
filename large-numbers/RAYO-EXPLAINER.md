@@ -1,17 +1,13 @@
 # How much does it cost, in pure logic, to write down the number 6?
 
-This is a plain-English walkthrough of one small result from the
-`large-numbers` project: for first-order set theory (the family behind
-Rayo's function, the "biggest number" construction that ends CodeParade's
-two videos on this subject), we mechanically proved, in the Lean 4 proof
-assistant, exactly how many symbols it takes to uniquely name each of the
-numbers 0 through 6 — and how many symbols it costs just to state the rules
-of the game in the first place. Full technical record: `FINDINGS.md`
-(k=0-3, from the original run) and `rayo-notes/` + `rayo-lean/` (k=4-6 and
-the aggregated table, from the follow-up run this note describes). Lean
-source for every proof: `rayo-lean/Rayo/K0.lean` through `K6.lean`, plus a
-cheaper alternative construction for k=6, `K6Chain.lean` (see "Is
-enumerate-predecessors the cheapest strategy?" below).
+How long is one particular way of defining six? We tried two strategies
+in the same first-order language and checked the counts in Lean.
+One took **11,128 symbols** and the other took **388**. The shortest
+possible definition is a separate question.
+
+[Counts.lean](rayo-lean/Rayo/Counts.lean) checks the syntax.
+[K6.lean](rayo-lean/Rayo/K6.lean) and [K6Chain.lean](rayo-lean/Rayo/K6Chain.lean)
+give the two constructions.
 
 ## The game
 
@@ -252,28 +248,26 @@ cost of the enumerate-predecessors strategy specifically — `K6Chain.lean` is a
 second, cheaper, independently-verified construction alongside them, not a
 replacement.
 
-Both counts (11,128 and 388) are hand-derivations, cross-checked in
-`K6Chain.lean` against an automated Lean-AST symbol counter that agrees on 388
-and also exactly reproduces `K0.lean`/`K1.lean`'s `n_0 = 10`, `n_1 = 30`. A
-first pass of that counter did *not* reproduce `K2.lean`-`K6.lean`'s documented
-128/403/1228/3703/11128 (122/385/1174/3541/10642 instead) — traced to ground
-(full account in `K6Chain.lean`'s "Cross-check" note) and resolved, not left
-open: the gap is a known ambiguity in the `¬∀¬`-for-`∃` encoding (the same bit
-pattern is used both for a deliberate `∃` and, incidentally, whenever an
-already-`∀`-shaped named sub-formula like `zF` gets separately negated in an
-exclusion clause — indistinguishable by syntax alone, so a naive automated
-counter guesses wrong on the latter). A full manual re-derivation of `K2.lean`'s
-actual compiled `phi2` term, reading each occurrence from context rather than
-by shape, reproduces the documented 128 exactly at every intermediate value.
-**Judgment: the documented K2.lean-K6.lean counts are correct**; this file's
-own 388 is unaffected either way, since `phi6chain` contains no instance of
-that ambiguous pattern (its only `¬∀¬` occurrences are six deliberately-tagged
-`∃` wrappers, confirmed by direct inspection of its defining equations).
+### Checking the numbers
 
-`n_6 = O(k)` was genuinely open before this (`RAYO-GROWTH-RATE.md` §2 called it
-"flagged here, not resolved"); it is resolved now, for k = 6, in the
-`O(k)`-confirming direction the growth-rate note's own back-of-envelope
-argument predicted.
+[Counts.lean](rayo-lean/Rayo/Counts.lean) records which existential
+quantifiers were written explicitly. It checks that erasing these tags
+gives the original formulas and proves the costs by kernel reduction.
+Look for phi6T_cost, phi6chainT_cost and sixProgram_cost.
+
+Why keep tags? Lean stores ∃ as ¬∀¬ in this syntax. The same pattern
+arises when we negate a universal formula whose body starts with ¬.
+Printing every such pattern as ∃ gives another valid convention, with
+10,642 symbols for the long six. The convention in the table gives 11,128.
+Both give 388 for the chain. The file checks both readings.
+
+The original proofs use finite trees, where distinct representations can
+describe the same set. [The ZFSet proof](rayo-lean-zf/RayoZF/Sat.lean)
+interprets the original enumeration formulas in Mathlib's sets and shows
+that each of zero through six is picked out uniquely, both among the
+hereditarily finite sets and over all ZFSet. This additional model check
+covers the enumeration formulas. The successor chain has its own
+[finite-tree proof](rayo-lean/Rayo/K6Chain.lean).
 
 ## Does the growth rate speed up eventually?
 
@@ -349,25 +343,20 @@ satisfaction predicate it needs is a second-order truth predicate for V, whose
 existence is a real set-theoretic commitment — see `RAYO-R0-WELLDEFINEDNESS.md`
 §4–§6.)
 
-## The rules themselves: 90 lines, 556 tokens
+## What did the 90 lines measure?
 
-Separately from n_k (the cost of naming a *specific* number), there's
-κ(R) — the cost of specifying the *rules of the game itself*: the grammar
-of these formulas, plus the machinery that decides whether a formula is
-true. This had been marked "infeasible to pin exactly" in the project's
-main `KAPPA-TABLE.md`, because building a full evaluator for first-order
-set-theoretic truth is a serious undertaking on its own.
+The original [syntax file](rayo-lean/Rayo/Syntax.lean) and
+[satisfaction file](rayo-lean/Rayo/Satisfaction.lean) took 90 lines,
+or 556 whitespace-separated words including comments. They specify
+the grammar and what it means for a formula to hold in a model of
+finite trees. Sat returns a proposition. For example, a universal
+quantifier asks whether the body holds for every tree.
 
-This run built one anyway, as a real, exhibited artifact rather than an
-estimate: a self-contained Lean formalization needing no external library
-(`rayo-lean/Rayo/Syntax.lean`, the formula grammar, 30 lines; and
-`Satisfaction.lean`, a model of finite sets plus the Tarski truth
-definition, 60 lines) — **90 lines, 556 tokens total**. That's a different
-unit from the BLC-bit estimates used for the other five systems in
-`KAPPA-TABLE.md` (Turing machines, lambda calculus, the Bashicu Matrix
-System, etc.), so it's recorded alongside that table rather than merged
-into it — converting between "Lean source lines" and "BLC bits" honestly
-isn't something either number licenses.
+This gives a mathematical definition of satisfaction. It supplies no
+algorithm for deciding every such question. In particular, we cannot
+read a binary price for a truth oracle for the universe of sets off the
+size of those Lean files. The [comparison table](KAPPA-TABLE.md) leaves
+that entry unmeasured.
 
 ## One correction along the way
 
@@ -380,12 +369,8 @@ person. Caught and corrected with citations, not just asserted.
 
 ## What this does and doesn't tell you about Rayo's actual number
 
-Nothing quantitative — Rayo's number itself uses a *googol*-symbol budget,
-where this kind of "pay for everything before you" bootstrapping cost is a
-rounding error. What it does confirm, concretely rather than by analogy, is
-the same qualitative point the main project found for every other system in
-`KAPPA-TABLE.md`: bootstrapping is expensive relative to a tiny budget, and
-the *rules* (κ(R)) are comparatively cheap — 90 lines gets you the entire
-apparatus of "what does a first-order sentence about sets mean," while just
-*counting to six* inside that apparatus already costs over eleven thousand
-symbols.
+The experiment compares ways of writing individual definitions.
+Rayo's construction asks about the entire collection of successful
+definitions under a limit. The price of writing a single definition,
+the source length of a model and the assumptions needed to talk about
+truth across that collection are three different quantities.

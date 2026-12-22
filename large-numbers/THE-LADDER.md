@@ -301,29 +301,20 @@ Two ways the expressibility in Claim A fails, both visible in this project:
 
 ## 4. What this does to the project's original question
 
-The project asked whether growth scales with the cost `κ(R)` of stating the
-rulebook, and found no clean law (`KAPPA-TABLE.md`, Phase 4). The ladder
-explains why, and says what to measure instead.
+The [early comparison](KAPPA-TABLE.md) did not establish a law
+connecting interpreter length to growth. We have no general ranking of
+the minimum cost of the different interpreters.
 
-- **Within rung 0**, bits do buy growth: a longer rulebook reaches a higher
-  ordinal.
-- **Crossing to rung 1** costs a few hundred bits, once (a universal
-  machine), and every further bit spent at this rung buys nothing.
-- **Every later rung** costs a constant number of extra symbols: one new
-  predicate and the clauses saying how it behaves. Measured in bits, the
-  whole infinite ladder above rung 1 is nearly flat.
+In §3, the instructions for a given pair of languages have a fixed
+cost. The space needed to write the varying budget grows logarithmically
+in the indicated encoding. The hypothesis that the stronger language
+can describe the old naming relation carries real mathematical content.
+Counting a new predicate as a single symbol leaves that assumption in
+the rulebook.
 
-So description length is the wrong currency above rung 0. What rises
-steadily up the ladder is the strength of the assumptions needed to believe
-the rulebook defines anything: nothing beyond arithmetic at rung 1, a
-completed set of whole numbers at rung ω, and a completed universe of sets
-with its own truth at Rayo's rung. **A meaningful version of the `κ`
-question would price that**, for instance by the weakest standard theory
-that proves the scheme well defined. **Tested 2026-11-24 in
-`ASSUMPTION-COST-SCALE.md`: as a single scale it fails, inverted at the
-rung 0 / rung 1 boundary (TREE costs more than arithmetic-truth naming).
-What works is two coordinates read in order: how much truth the scheme
-consults, then the termination ordinal.**
+[Assumption cost](ASSUMPTION-COST-SCALE.md) explores another proposal.
+It distinguishes the truth available to a scheme from the strength
+needed to justify termination.
 
 ## 4a. Each rung's Omega: how far it reaches, and how well it compresses
 

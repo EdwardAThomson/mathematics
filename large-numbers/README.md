@@ -1,5 +1,7 @@
 # Large numbers: what does it cost to name one?
 
+**Coming from the video?** [From text messages to the number ladder](FROM-TEXT-MESSAGES-TO-THE-NUMBER-LADDER.md) follows the experiments and links to the Lean statements.
+
 I've been interested in big numbers for a long time. The immediate spark for
 this project was two CodeParade videos on the game of "biggest number you
 can write in a fixed message length": digits, power towers, Graham's number,
@@ -33,12 +35,13 @@ In more detail:
    Say a formula names `k` in a theory T when T proves "this formula holds
    of `k` and nothing else" (Boolos's notion, 1989). The largest number T
    names in `n` symbols eventually beats every computable function, is not
-   computable, and is squeezed between two Busy Beaver functions, the upper
-   one after rescaling `n` by about `n log n`. This holds for every
+   computable, and is squeezed between two Busy Beaver functions, with different
+   input budgets. In the upper bound the program code needs O(n log n)
+   **bits**. Its numerical value can be exponentially larger. This holds for every
    consistent, computably axiomatized theory containing a weak base theory
    with no induction. So PA, much weaker fragments, and ZFC all give the
-   same growth class: changing the axioms only rescales `n`, by at most a
-   constant times `log n`. A theory also
+   same growth class. A record set with `n` symbols in one such theory can
+   be matched or exceeded with `O(n log n)` symbols in another. A theory also
    cannot prove any exact value of its own function. **Machine-checked**
    ([`PROVABLE-NAMING-REPORT.md`](PROVABLE-NAMING-REPORT.md) Theorems 1, 2,
    3, 5, 6 and 8, Corollary 7).
@@ -55,10 +58,11 @@ In more detail:
    Rayo: parameters, iterated truth, and a taller universe. Every famous big
    number is placed on it ([`THE-LADDER.md`](THE-LADDER.md)). The rungs
    above arithmetic truth are **paper** arguments.
-4. **No top.** Adding the truth predicate of the current rulebook always
-   gives a strictly faster one, for a few more symbols. This is Berry's
-   paradox and Tarski's theorem in a new setting; an abstract form is
-   **machine-checked** (report Theorem 9, `rayo-lean/Rayo/NoTop.lean`).
+4. **No top.** A rulebook cannot name its own record plus one within
+   the same budget. The [abstract Lean result](rayo-lean/Rayo/NoTop.lean)
+   compares records when a stronger scheme can supply suitably short
+   names for that successor. [Section 3](THE-LADDER.md#3-why-there-is-no-top)
+   explains what has to be justified for an individual pair of schemes.
 5. **Rayo's number needs an assumption the usual description leaves out:**
    a truth predicate for the whole universe of sets, of roughly
    Morse–Kelley strength
@@ -163,20 +167,17 @@ dated corrections where later work overturned them.
 
 ### Part 1: measuring six real systems, no clean law
 
-The first run ([`PLAN.md`](PLAN.md) → [`METHODOLOGY.md`](METHODOLOGY.md) →
-[`KAPPA-TABLE.md`](KAPPA-TABLE.md)) priced the rulebook, κ(R), in Binary
-Lambda Calculus bits for six systems: Turing machines, BLC itself, single-
-and multi-row BMS, System F/CoC, and first-order set theory (Rayo's family).
-The question was whether growth rate scales predictably with that price.
+The [plan](PLAN.md) asked whether the size of a rulebook predicts how
+fast its record grows. We chose [Binary Lambda Calculus](METHODOLOGY.md)
+to describe interpreters. Our [comparison](KAPPA-TABLE.md) mixed concrete
+program sizes, estimates and a missing measurement for set-theoretic
+truth. These data do not establish a general price law. In particular,
+a short program reaching a milestone need not implement a whole language.
 
-It doesn't. Turing-complete systems (Busy Beaver, BLC) hit uncomputable
-growth within a few hundred bits, and past that point paying more κ buys
-nothing faster. Only the sub-Turing ordinal ladder (single-row BMS <
-multi-row BMS < System F/CoC) shows a gradient, and even that may just be
-the sequence googology happened to formalize. The later results explain
-why: within one rung, changing the rulebook shifts the budget by a
-constant, and a step up costs about `log n` symbols. Bits are the wrong
-currency; what a faster function costs is what it assumes.
+The logarithmic bound later in the project answers a different question.
+Grant the next language the ability to describe the old naming relation.
+How much of a message does it take to specify the old budget? See
+[the ladder, section 3](THE-LADDER.md#3-why-there-is-no-top).
 
 One side finding: the wiki claim that BIG FOOT "beats Rayo's number" is
 its definer's assertion with no proof, and a community refutation shows
@@ -186,15 +187,17 @@ refutation was read through search extracts and not re-derived here; see
 
 ### Part 2: naming small numbers in bare set theory
 
-Lean proofs ([`rayo-lean/Rayo/K0.lean`](rayo-lean/Rayo/K0.lean) to
-[`K6.lean`](rayo-lean/Rayo/K6.lean); walkthrough in
-[`RAYO-EXPLAINER.md`](RAYO-EXPLAINER.md)) of how many symbols first-order
-set theory, with only membership and logic, needs to name 0 to 6 by
-enumerating every predecessor: **10, 30, 128, 403, 1228, 3703, 11128**,
-about 3× per step. That is the cost of one bad strategy, not the minimum:
-a successor chain names 6 in **388 symbols**
-([`K6Chain.lean`](rayo-lean/Rayo/K6Chain.lean)), and letting formulas
-reuse each other cuts it further ([`Reuse.lean`](rayo-lean/Rayo/Reuse.lean)).
+[Enumerating predecessors](rayo-lean/Rayo/K6.lean) gives costs of **10,
+30, 128, 403, 1,228, 3,703 and 11,128** symbols for zero through six.
+[Six successor steps](rayo-lean/Rayo/K6Chain.lean) cost **388** under
+the same rules. With [reusable definitions](rayo-lean/Rayo/ReuseSix.lean),
+six costs 148 if the library is given and 550 if it is included.
+
+[Counts.lean](rayo-lean/Rayo/Counts.lean) checks these counts, including
+the syntax convention explained in the [walkthrough](RAYO-EXPLAINER.md).
+[Sat.lean](rayo-lean-zf/RayoZF/Sat.lean) independently checks the meaning
+of the seven enumeration formulas over Mathlib's extensional sets.
+
 One correction from this stage: `K2.lean` to `K6.lean` and `K6Chain.lean`
 do use `Classical.choice`, contrary to an earlier statement;
 `RAYO-EXPLAINER.md` gives the lines.
@@ -269,7 +272,16 @@ listed in the audit and in `FUTURE-WORK.md` §1.
 
 ## Checking the Lean
 
-Toolchain Lean 4 `v4.32.2`; Mathlib and Foundation are pinned by each
-project's `lake-manifest.json`. Run `lake build` in
-`rayo-lean-boolos/` and in `rayo-lean/`. Each file ends with
-`#print axioms` for its headline theorems.
+Use Lean 4 v4.32.2 via elan. From this directory run each command in
+a separate subshell, or enter each directory and run the commands there.
+The manifests pin the external dependencies. The cache step fetches
+precompiled Mathlib files.
+
+    (cd rayo-lean && lake build)
+    (cd rayo-lean-zf && lake exe cache get Mathlib.SetTheory.ZFC.VonNeumann && lake build)
+    (cd rayo-lean-boolos && lake exe cache get && lake build)
+
+The first project needs only Lean. It includes the count proofs and the
+abstract no-top argument. The second imports the same formulas by a
+relative path and checks them in ZFSet. The third includes the provable
+naming results and depends on Foundation and Mathlib.
