@@ -9,6 +9,24 @@ explicitly left two things open: *is the argument sound and complete for the
 literal B3 claim*, and *is it a full substitute for Boolos (1989) or a strictly
 weaker corollary*. This note answers both.
 
+> **Correction, 2026-12-24.** The proof below still works: `BoolosBig_PA`
+> does eventually beat every function PA can prove total. Since this note was
+> written, that has been machine-checked (`BoolosBig_PA_dominates` in
+> `rayo-lean-boolos/RayoBoolos/BoolosBig.lean`). Several things this note says
+> *around* the proof are wrong. The text is kept as written, and each error is
+> marked where it occurs:
+>
+> 1. **The growth is not `≈ ε₀`.** That is only a lower bound.
+>    `BoolosBig_PA` beats every computable function and is Busy Beaver class
+>    (`BOOLOS-IS-BUSY-BEAVER-CLASS.md`). See §4.
+> 2. **The additive form `BoolosBig_PA(n + c) ≥ f(n)` is provable**, and
+>    pre-inflating by a linear factor does not fail. See §3.
+> 3. **The proof in §3 silently assumes `f` never decreases.** See §3.
+> 4. **The shortcut does give strict transcendence**, in one extra line. See
+>    §4.
+> 5. **This note did not check Boolos (1989).** §4 reads as if it had. The
+>    paper had not been opened, and §4 misdescribes it.
+
 **Bottom line.** The three-step strategy is **sound** — I verified each step
 (§2). The **conclusion holds** — `BoolosBig_PA` eventually dominates every
 PA-provably-total function. But the report's write-up has **one real gap**
@@ -93,6 +111,32 @@ The report's next move: "`θ(·, n̄)` has size `|θ| + O(n)` … this gives, fo
 every PA-provably-total `f`, a constant `c` with `BoolosBig_PA(n + c) ≥ f(n)`
 for every `n` — the standard 'eventually dominates' shape."
 
+> **Correction, 2026-12-24.** Three points in this section.
+>
+> *The additive form is true.* The report's argument did not establish it, but
+> "not provable" (end of this section) is wrong. It follows from the
+> domination theorem. Say `BoolosBig_PA(m) ≥ f(m)` for all `m > N`. Numerals
+> name every number, so `BoolosBig_PA` is unbounded, and we can pick `c` with
+> `BoolosBig_PA(c) ≥ f(n)` for each of the finitely many `n ≤ N`. Since
+> `BoolosBig_PA` never decreases, `BoolosBig_PA(n + c) ≥ f(n)` for every `n`.
+>
+> *Linear pre-inflation works.* Let the naming formula for input `n` have size
+> at most `a·n + b`, and take `F(n) = f((a+1)·n)`, with graph
+> `∃z(z = (a+1)·x ∧ θ_f(y,z))`. The numeral for `a+1` has a fixed size, so it
+> only changes `b`, to some `b'`. It does not change `a`, because `x` still
+> occurs once. For `n ≥ a + b'` we have `(a+1)·n ≥ a·(n+1) + b'`, which covers
+> every large `m`. The "trap" described below does not exist. Squaring is also
+> fine, and is what the Lean proof uses.
+>
+> *Two assumptions were not stated.* The last inequality needs `f` to be
+> non-decreasing. If it is not, replace `f` by its running maximum
+> `max(f(0), …, f(n))`, which PA also proves total. The Lean theorem
+> `BoolosBig_PA_dominates` states this hypothesis, and the later
+> `BoolosBig_PA_dominates_computable` (`Minimization.lean`) does not need it.
+> Also, the coefficient in (★) is `c_num` only if `x` occurs once in the
+> formula. With more occurrences it is larger, but the size is still linear in
+> `n`, which is all the argument uses.
+
 **This step is not justified as written, and the report's own Step-2 finding is
 what breaks it.** The report itself established that Foundation's
 `Semiterm.numeral n` is a successor/`1+1+…+1` chain of **`O(n)`** symbols, not a
@@ -166,6 +210,28 @@ resumes `Domination.lean`, and state the theorem as
 
 ## 4. Is this Boolos's theorem? No — the report's instinct, confirmed and sharpened
 
+> **Correction, 2026-12-24.** This section was written without opening Boolos's
+> paper. `LITERATURE-SURVEY.md` (Claim 4b) did read it, and the points below
+> rely on that reading.
+>
+> - **What Boolos proves.** The paper gives a short proof of Gödel's
+>   incompleteness theorem from Berry's paradox. The formula "the least number
+>   not named by any formula with fewer than so many symbols" is true of exactly
+>   one number, but the sentence saying so is not a theorem. The proof is known
+>   for *avoiding* the usual diagonal argument, so "self-referential
+>   diagonalization" is a poor description of it. The survey records no
+>   statement in it about the growth of a naming function, so item 1 below
+>   should not be credited to Boolos.
+> - **Strict transcendence needs no diagonalization.** Suppose a PA-provably
+>   total `f` satisfied `BoolosBig_PA ≤ f`. Then `f + 1` is also provably
+>   total, so domination gives `BoolosBig_PA(m) ≥ f(m) + 1` for large `m`, a
+>   contradiction. So the direct route proves "not `≤`" as well as "`≥`".
+> - **The growth rate is not `ε₀`.** Domination of the provably total functions
+>   is a lower bound, and a weak one. See the correction at the top.
+>
+> What survives: the direct route is not Boolos's proof, and it does not by
+> itself produce an unprovable sentence.
+
 The report flags, without proving, that the direct route "is not a formalization
 of Boolos's own proof, and does not carry Boolos's additional payload." Checking
 against what Boolos (1989, *A New Proof of the Gödel Incompleteness Theorem*)
@@ -210,6 +276,9 @@ But any write-up must label the result "the domination lower bound," **not**
 
 ## 5. What this means for the machine-checked status
 
+> **Update, 2026-12-24.** Out of date: B3 is now machine-checked. See the
+> correction at the top.
+
 - **B0** (well-definedness): paper-proved (`BOOLOS-B0-WELLDEFINEDNESS.md`), core
   combinatorial lemma Lean-verified (`rayo-lean/Rayo/BoolosB0Core.lean`,
   sorry-free).
@@ -227,6 +296,10 @@ But any write-up must label the result "the domination lower bound," **not**
 ---
 
 ## 6. Summary
+
+> **Correction, 2026-12-24.** Point 1 stands. In point 2, the additive form is
+> true, though the report had not justified it. In point 3, "growth `≈ ε₀`" and
+> "no strict transcendence" are wrong. See the correction at the top.
 
 1. **Steps 1–3 sound** (§2): `θ(·,n̄)` really does T-name `f(n)`; the stuck Lean
    lemma is bookkeeping-only, as the report said.

@@ -1,5 +1,11 @@
 # Dev Log
 
+## 2026-12-24
+
+Added dated corrections to two of the August notes. BOOLOS-B3-PAPER-VERIFICATION still carried the ε₀ growth reading fixed elsewhere on 2026-11-24, wrongly called the additive form of the theorem unprovable, said strict transcendence needs diagonalization (it follows from domination applied to f + 1), and described Boolos's 1989 paper without having opened it. RAYO-R0-WELLDEFINEDNESS wrongly said Kelley–Morse does not prove elementary transfinite recursion, overstated its literature check, and still claimed priority that LADDER.md had already withdrawn.
+
+**Decisions & notes:** Both headline results stand; only supporting claims changed. The original text is kept, with a correction beside each error.
+
 ## 2026-12-15
 
 Published the Lean side of the CH work in `continuum-hypothesis/lean/`: ten Lake projects, about 10,000 lines and 590 theorems, all kernel-checked with Lean 4.32.2 and Mathlib, no `sorry` and no axioms beyond Lean's three standard ones. In Lean: König's theorem that the continuum is not ℵ_ω; Sierpiński's equivalence, Freiling's darts (¬CH iff the dart axiom; a Sierpiński set's iterated integrals are 0 and 1; Lusin's theorem that analytic sets are measurable, which Mathlib lacks); Gödel's constructible universe built inside Mathlib's `ZFSet`, condensation for reals, V = L ⇒ CH and the well-order `<_L`; the 535-symbol sentence of CH-AND-NAMING meaning CH; the fair-coin 0–1 law and null tests behind the random-real results; finite shadows Theorem 4; and order-theoretic and combinatorial steps of the forcing notes (Lemma M projections, Laver interleaving, the chain-name counterexample). The Zermelo naming modules and CHStar go into `large-numbers/rayo-lean-boolos/`, which they build in. LEAN-COVERAGE.md lists what is in Lean and what is not. The price list also moved: the ℵ_{ω+1} route has had a second AI review, and new paper proofs give Π²₁ routes to ℵ_{ω+n} for each finite n and a candidate route to ℵ_{ω·2+1}; a candidate scheme with countably many coding hosts covers ℵ_{α+1} for every recursive α ≥ 2 (AI-refereed once). In the compression line, the cone-homogeneity step of the main chain (J4 item 5b), until now only sketched, has a full paper proof, AI-refereed once.

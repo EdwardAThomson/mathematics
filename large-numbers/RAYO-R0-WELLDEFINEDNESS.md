@@ -19,6 +19,23 @@ assembly of standard set-theory facts into a precise verdict, which — per
 exists anywhere ... asserted in prose, not proven" — nobody appears to have
 written down for Rayo's construction specifically.
 
+> **Correction, 2026-12-24.** The verdict of this note stands: Rayo's number is
+> a definite number only if you grant a truth predicate for the universe of
+> sets. These supporting claims were wrong or overstated. The text is kept as
+> written:
+>
+> 1. **What Kelley–Morse fails to prove** (§4 verification note). It *does*
+>    prove elementary transfinite recursion.
+> 2. **"Checked against the literature"** (§4 and Sources) overstates what was
+>    done in August. Only web-search summaries were read, not the papers.
+> 3. **"Nobody appears to have written down"** this verdict (above, and "the
+>    first precise well-definedness account … anywhere" in the summary) is
+>    wrong. The googology community had reached it from 2018 onward. See
+>    `LADDER.md`, rung 9.
+> 4. **"They do not invoke `Sat` internally (they can't)"** (§6) is too strong.
+> 5. **Morse–Kelley strength is enough, but more than is needed.** A weaker
+>    principle, GBC + `ETR_ω`, suffices. See `SECOND-ORDER-RAYO-II.md` §3.2.
+
 **Plain-English summary.** Rayo's number is usually sold as "the biggest number
 you can pin down with a googol symbols of *first-order* set theory." The catch
 this note makes precise: to even say *which* numbers a formula pins down, you
@@ -170,6 +187,24 @@ choice, and it is a substantive set-theoretic commitment.**
   set is empty, and `Rayo(n)` collapses to a trivial value. Not "a different,
   smaller Rayo's number" — the construction stops naming anything at all.
 
+> **Correction, 2026-12-24.** The note below says Kelley–Morse does not prove
+> elementary transfinite recursion (ETR). It does. Gitman and Hamkins, *Open
+> determinacy for class games* (arXiv:1509.01099), show that KM proves open
+> determinacy for class games, already in the fragment GBC +
+> `Π¹₁`-comprehension, and that clopen determinacy, a special case, is
+> equivalent to ETR over GBC. The "surprising weakness" paper
+> (arXiv:2601.23165, by Gitman, Hamkins and Johnstone) has as its main example
+> the *class choice scheme*, which KM does not prove. So rider (i) below guards
+> against a weakness KM does not have.
+>
+> None of this affects §4, which uses only KM's first-order truth class and
+> `KM ⊢ Con(ZFC)`. Both are standard.
+>
+> On sources: the August check read web-search summaries, not the papers. This
+> correction rests on `SECOND-ORDER-RAYO-II.md` §3.2, which read the cited
+> parts of the determinacy paper, and on search extracts of both papers. The
+> attribution to Krajewski in rider (ii) has still not been checked.
+
 **Verification note (checked 2026-08-07).** Because this section is
 load-bearing — for the verdict here and for `KAPPA-TABLE.md`'s new
 diagonalization-family row — the MK claim was checked against the literature
@@ -243,6 +278,14 @@ real Rayo construction as building "something self-referential — roughly, 'the
 smallest number that no formula shorter than N symbols can name'" and contrasts
 it with the K0–K6 enumerate-predecessors strategy. R0 sharpens this, and one
 phrasing there should be reconciled:
+
+> **Correction, 2026-12-24.** What Tarski rules out is a first-order formula
+> for truth in the *whole* universe, for *all* formulas at once. A first-order
+> formula can define truth inside any given set-sized structure, and truth in V
+> for formulas of any fixed bounded complexity. So the formulas Rayo counts can
+> talk about truth and naming in those restricted senses, and some of their
+> power may come from that. The two bullets below should be read as "no object
+> formula can use the full truth predicate that defines `Rayo` itself".
 
 - **The self-reference is entirely at the meta level**, not inside the object
   formulas. The object formulas Rayo counts are ordinary first-order set-theory
